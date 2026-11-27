@@ -45,11 +45,20 @@ fi
 
 chmod +x "$MACOS_DIR/KotobaCore"
 
-if [ ! -f "$RESOURCES_DIR/KotobaCore_KotobaCoreApp.bundle/Contents/Resources/en.lproj/Localizable.strings" ] ||
-   [ ! -f "$RESOURCES_DIR/KotobaCore_KotobaCoreApp.bundle/Contents/Resources/ru.lproj/Localizable.strings" ]; then
-  echo "error: packaged app is missing localization resources" >&2
-  exit 1
-fi
+# SwiftPM can emit either a flat resource bundle or a macOS-style bundle
+# with Contents/Resources, depending on the toolchain.
+PACKAGED_RESOURCE_BUNDLE="$RESOURCES_DIR/KotobaCore_KotobaCoreApp.bundle"
+for language in en ru; do
+  if [ ! -s "$PACKAGED_RESOURCE_BUNDLE/$language.lproj/Localizable.strings" ] &&
+     [ ! -s "$PACKAGED_RESOURCE_BUNDLE/Contents/Resources/$language.lproj/Localizable.strings" ]; then
+    echo "error: packaged resource bundle is missing $language localization" >&2
+    exit 1
+  fi
+  if [ ! -s "$RESOURCES_DIR/$language.lproj/Localizable.strings" ]; then
+    echo "error: app is missing $language localization" >&2
+    exit 1
+  fi
+done
 
 # SwiftPM signs the executable before the .app resources exist. Sign the
 # completed bundle so the added resources do not invalidate that signature.
