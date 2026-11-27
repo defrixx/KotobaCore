@@ -37,11 +37,14 @@ private enum AppResourceBundles {
         }
 
         #if SWIFT_PACKAGE
-        // SwiftPM's generated accessor looks beside Bundle.main.bundleURL. In a
-        // packaged .app our resource bundle lives in Contents/Resources instead,
-        // so evaluating Bundle.module there would terminate the process.
-        if Bundle.main.bundleURL.pathExtension.lowercased() != "app" {
-            bundles.append(Bundle.module)
+        // Locate the SwiftPM bundle relative to the executable, not through
+        // Bundle.module, whose generated accessor embeds the build machine's path.
+        if let executableURL = Bundle.main.executableURL,
+           let resourceBundle = Bundle(url: executableURL
+               .deletingLastPathComponent()
+               .appendingPathComponent("KotobaCore_KotobaCoreApp.bundle", isDirectory: true)),
+           !bundles.contains(where: { $0.bundleURL == resourceBundle.bundleURL }) {
+            bundles.append(resourceBundle)
         }
         #endif
 

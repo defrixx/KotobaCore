@@ -13,7 +13,8 @@ RESOURCES_DIR="$CONTENTS_DIR/Resources"
 
 trap 'rm -rf "$STAGING_DIR"' EXIT
 
-swift build -c release --package-path "$ROOT_DIR"
+# Discard the unused SwiftPM-generated resource accessor and its build path.
+swift build -c release --package-path "$ROOT_DIR" -Xlinker -dead_strip
 
 mkdir -p "$MACOS_DIR" "$RESOURCES_DIR"
 
