@@ -1,0 +1,607 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 60;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A1B2C3D4E5F6000000000014 /* KotobaCoreCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000A /* KotobaCoreCore.framework */; };
+		A1B2C3D4E5F6000000000015 /* KotobaCoreCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000000A /* KotobaCoreCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		A1B2C3D4E5F6000000000043 /* Sources/KotobaCoreCore/Backup/BackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000019 /* Sources/KotobaCoreCore/Backup/BackupService.swift */; };
+		A1B2C3D4E5F6000000000044 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001A /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift */; };
+		A1B2C3D4E5F6000000000045 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001B /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift */; };
+		A1B2C3D4E5F6000000000046 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001C /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift */; };
+		A1B2C3D4E5F6000000000047 /* Sources/KotobaCoreCore/CSV/CSVImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001D /* Sources/KotobaCoreCore/CSV/CSVImportService.swift */; };
+		A1B2C3D4E5F6000000000048 /* Sources/KotobaCoreCore/CSV/CSVParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001E /* Sources/KotobaCoreCore/CSV/CSVParser.swift */; };
+		A1B2C3D4E5F6000000000049 /* Sources/KotobaCoreCore/CSV/CSVWordCodec.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000001F /* Sources/KotobaCoreCore/CSV/CSVWordCodec.swift */; };
+		A1B2C3D4E5F600000000004A /* Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000020 /* Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift */; };
+		A1B2C3D4E5F600000000004B /* Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000021 /* Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift */; };
+		A1B2C3D4E5F600000000004C /* Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000022 /* Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift */; };
+		A1B2C3D4E5F600000000004D /* Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000023 /* Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift */; };
+		A1B2C3D4E5F600000000004E /* Sources/KotobaCoreCore/Grammar/GrammarPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000024 /* Sources/KotobaCoreCore/Grammar/GrammarPoint.swift */; };
+		A1B2C3D4E5F600000000004F /* Sources/KotobaCoreCore/Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000025 /* Sources/KotobaCoreCore/Models.swift */; };
+		A1B2C3D4E5F6000000000050 /* Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000026 /* Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift */; };
+		A1B2C3D4E5F6000000000051 /* Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000027 /* Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift */; };
+		A1B2C3D4E5F6000000000052 /* Sources/KotobaCoreCore/Persistence/SessionRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000028 /* Sources/KotobaCoreCore/Persistence/SessionRepository.swift */; };
+		A1B2C3D4E5F6000000000053 /* Sources/KotobaCoreCore/Persistence/SettingsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000029 /* Sources/KotobaCoreCore/Persistence/SettingsRepository.swift */; };
+		A1B2C3D4E5F6000000000054 /* Sources/KotobaCoreCore/Persistence/WordRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002A /* Sources/KotobaCoreCore/Persistence/WordRepository.swift */; };
+		A1B2C3D4E5F6000000000055 /* Sources/KotobaCoreCore/SRS/SRSScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002B /* Sources/KotobaCoreCore/SRS/SRSScheduler.swift */; };
+		A1B2C3D4E5F6000000000056 /* Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002C /* Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift */; };
+		A1B2C3D4E5F6000000000057 /* Sources/KotobaCoreCore/Session/SessionPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002D /* Sources/KotobaCoreCore/Session/SessionPlanner.swift */; };
+		A1B2C3D4E5F6000000000058 /* Sources/KotobaCoreCore/Statistics/StatisticsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002E /* Sources/KotobaCoreCore/Statistics/StatisticsService.swift */; };
+		A1B2C3D4E5F6000000000059 /* Sources/KotobaCoreCore/Utilities/DateCoding.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000002F /* Sources/KotobaCoreCore/Utilities/DateCoding.swift */; };
+		A1B2C3D4E5F600000000005A /* Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000030 /* Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift */; };
+		A1B2C3D4E5F600000000005B /* Sources/KotobaCoreCore/Validation/WordValidator.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000031 /* Sources/KotobaCoreCore/Validation/WordValidator.swift */; };
+		A1B2C3D4E5F600000000005C /* Sources/KotobaCoreApp/KotobaCoreApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000032 /* Sources/KotobaCoreApp/KotobaCoreApp.swift */; };
+		A1B2C3D4E5F600000000005D /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000033 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md */; };
+		A1B2C3D4E5F600000000005E /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000034 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json */; };
+		A1B2C3D4E5F600000000005F /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000035 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json */; };
+		A1B2C3D4E5F6000000000060 /* Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000036 /* Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json */; };
+		A1B2C3D4E5F6000000000061 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000037 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json */; };
+		A1B2C3D4E5F6000000000062 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000038 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json */; };
+		A1B2C3D4E5F6000000000063 /* Sources/KotobaCoreApp/Resources/Reference/reference_en.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000039 /* Sources/KotobaCoreApp/Resources/Reference/reference_en.json */; };
+		A1B2C3D4E5F6000000000064 /* Sources/KotobaCoreApp/Resources/Reference/reference_ru.json in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003A /* Sources/KotobaCoreApp/Resources/Reference/reference_ru.json */; };
+		A1B2C3D4E5F6000000000065 /* Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003B /* Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav */; };
+		A1B2C3D4E5F6000000000066 /* Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003C /* Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav */; };
+		A1B2C3D4E5F6000000000067 /* Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003D /* Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings */; };
+		A1B2C3D4E5F6000000000068 /* Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F600000000003E /* Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings */; };
+		A1B2C3D4E5F6000000000069 /* Packaging/AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000041 /* Packaging/AppIcon.icns */; };
+		A1B2C3D4E5F600000000006A /* Packaging/Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6000000000042 /* Packaging/Assets.xcassets */; };
+		F00D00000000000000000101 /* Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000001 /* Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt */; };
+		F00D00000000000000000102 /* Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000002 /* Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt */; };
+		F00D00000000000000000103 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000003 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt */; };
+		F00D00000000000000000104 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000004 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt */; };
+		F00D00000000000000000105 /* Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000005 /* Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt */; };
+		F00D00000000000000000106 /* Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000006 /* Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt */; };
+		F00D00000000000000000107 /* Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt in Resources */ = {isa = PBXBuildFile; fileRef = F00D00000000000000000007 /* Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A1B2C3D4E5F6000000000013 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A1B2C3D4E5F6000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A1B2C3D4E5F6000000000008;
+			remoteInfo = KotobaCoreCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A1B2C3D4E5F600000000000E /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				A1B2C3D4E5F6000000000015 /* KotobaCoreCore.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		A1B2C3D4E5F6000000000009 /* KotobaCore.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KotobaCore.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F600000000000A /* KotobaCoreCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = KotobaCoreCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1B2C3D4E5F6000000000019 /* Sources/KotobaCoreCore/Backup/BackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Backup/BackupService.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001A /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001B /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001C /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001D /* Sources/KotobaCoreCore/CSV/CSVImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/CSV/CSVImportService.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001E /* Sources/KotobaCoreCore/CSV/CSVParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/CSV/CSVParser.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000001F /* Sources/KotobaCoreCore/CSV/CSVWordCodec.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/CSV/CSVWordCodec.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000020 /* Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000021 /* Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000022 /* Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000023 /* Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000024 /* Sources/KotobaCoreCore/Grammar/GrammarPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Grammar/GrammarPoint.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000025 /* Sources/KotobaCoreCore/Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Models.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000026 /* Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000027 /* Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000028 /* Sources/KotobaCoreCore/Persistence/SessionRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Persistence/SessionRepository.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000029 /* Sources/KotobaCoreCore/Persistence/SettingsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Persistence/SettingsRepository.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002A /* Sources/KotobaCoreCore/Persistence/WordRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Persistence/WordRepository.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002B /* Sources/KotobaCoreCore/SRS/SRSScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/SRS/SRSScheduler.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002C /* Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002D /* Sources/KotobaCoreCore/Session/SessionPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Session/SessionPlanner.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002E /* Sources/KotobaCoreCore/Statistics/StatisticsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Statistics/StatisticsService.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000002F /* Sources/KotobaCoreCore/Utilities/DateCoding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Utilities/DateCoding.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000030 /* Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000031 /* Sources/KotobaCoreCore/Validation/WordValidator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreCore/Validation/WordValidator.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000032 /* Sources/KotobaCoreApp/KotobaCoreApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sources/KotobaCoreApp/KotobaCoreApp.swift; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000033 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md */ = {isa = PBXFileReference; lastKnownFileType = text; path = Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000034 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000035 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000036 /* Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000037 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000038 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000039 /* Sources/KotobaCoreApp/Resources/Reference/reference_en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/Reference/reference_en.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003A /* Sources/KotobaCoreApp/Resources/Reference/reference_ru.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Sources/KotobaCoreApp/Resources/Reference/reference_ru.json; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003B /* Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003C /* Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav */ = {isa = PBXFileReference; lastKnownFileType = audio.wav; path = Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003D /* Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003E /* Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; path = Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F600000000003F /* Packaging/Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Packaging/Info.plist; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000040 /* Packaging/Info-iOS.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Packaging/Info-iOS.plist"; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000041 /* Packaging/AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; path = Packaging/AppIcon.icns; sourceTree = SOURCE_ROOT; };
+		A1B2C3D4E5F6000000000042 /* Packaging/Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Packaging/Assets.xcassets; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000001 /* Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000002 /* Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000003 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000004 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000005 /* Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000006 /* Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt"; sourceTree = SOURCE_ROOT; };
+		F00D00000000000000000007 /* Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A1B2C3D4E5F600000000000D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000014 /* KotobaCoreCore.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000011 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A1B2C3D4E5F6000000000002 /* KotobaCore */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000003 /* Sources */,
+				A1B2C3D4E5F6000000000004 /* Resources */,
+				A1B2C3D4E5F6000000000005 /* Packaging */,
+				A1B2C3D4E5F6000000000006 /* Products */,
+			);
+			name = KotobaCore;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000003 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000019 /* Sources/KotobaCoreCore/Backup/BackupService.swift */,
+				A1B2C3D4E5F600000000001A /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift */,
+				A1B2C3D4E5F600000000001B /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift */,
+				A1B2C3D4E5F600000000001C /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift */,
+				A1B2C3D4E5F600000000001D /* Sources/KotobaCoreCore/CSV/CSVImportService.swift */,
+				A1B2C3D4E5F600000000001E /* Sources/KotobaCoreCore/CSV/CSVParser.swift */,
+				A1B2C3D4E5F600000000001F /* Sources/KotobaCoreCore/CSV/CSVWordCodec.swift */,
+				A1B2C3D4E5F6000000000020 /* Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift */,
+				A1B2C3D4E5F6000000000021 /* Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift */,
+				A1B2C3D4E5F6000000000022 /* Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift */,
+				A1B2C3D4E5F6000000000023 /* Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift */,
+				A1B2C3D4E5F6000000000024 /* Sources/KotobaCoreCore/Grammar/GrammarPoint.swift */,
+				A1B2C3D4E5F6000000000025 /* Sources/KotobaCoreCore/Models.swift */,
+				A1B2C3D4E5F6000000000026 /* Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift */,
+				A1B2C3D4E5F6000000000027 /* Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift */,
+				A1B2C3D4E5F6000000000028 /* Sources/KotobaCoreCore/Persistence/SessionRepository.swift */,
+				A1B2C3D4E5F6000000000029 /* Sources/KotobaCoreCore/Persistence/SettingsRepository.swift */,
+				A1B2C3D4E5F600000000002A /* Sources/KotobaCoreCore/Persistence/WordRepository.swift */,
+				A1B2C3D4E5F600000000002B /* Sources/KotobaCoreCore/SRS/SRSScheduler.swift */,
+				A1B2C3D4E5F600000000002C /* Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift */,
+				A1B2C3D4E5F600000000002D /* Sources/KotobaCoreCore/Session/SessionPlanner.swift */,
+				A1B2C3D4E5F600000000002E /* Sources/KotobaCoreCore/Statistics/StatisticsService.swift */,
+				A1B2C3D4E5F600000000002F /* Sources/KotobaCoreCore/Utilities/DateCoding.swift */,
+				A1B2C3D4E5F6000000000030 /* Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift */,
+				A1B2C3D4E5F6000000000031 /* Sources/KotobaCoreCore/Validation/WordValidator.swift */,
+				A1B2C3D4E5F6000000000032 /* Sources/KotobaCoreApp/KotobaCoreApp.swift */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F00D00000000000000000001 /* Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt */,
+				F00D00000000000000000002 /* Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt */,
+				F00D00000000000000000003 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt */,
+				F00D00000000000000000004 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt */,
+				F00D00000000000000000005 /* Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt */,
+				F00D00000000000000000006 /* Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt */,
+				F00D00000000000000000007 /* Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt */,
+				A1B2C3D4E5F6000000000033 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md */,
+				A1B2C3D4E5F6000000000034 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json */,
+				A1B2C3D4E5F6000000000035 /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json */,
+				A1B2C3D4E5F6000000000036 /* Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json */,
+				A1B2C3D4E5F6000000000037 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json */,
+				A1B2C3D4E5F6000000000038 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json */,
+				A1B2C3D4E5F6000000000039 /* Sources/KotobaCoreApp/Resources/Reference/reference_en.json */,
+				A1B2C3D4E5F600000000003A /* Sources/KotobaCoreApp/Resources/Reference/reference_ru.json */,
+				A1B2C3D4E5F600000000003B /* Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav */,
+				A1B2C3D4E5F600000000003C /* Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav */,
+				A1B2C3D4E5F600000000003D /* Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings */,
+				A1B2C3D4E5F600000000003E /* Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000005 /* Packaging */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F600000000003F /* Packaging/Info.plist */,
+				A1B2C3D4E5F6000000000040 /* Packaging/Info-iOS.plist */,
+				A1B2C3D4E5F6000000000041 /* Packaging/AppIcon.icns */,
+				A1B2C3D4E5F6000000000042 /* Packaging/Assets.xcassets */,
+			);
+			name = Packaging;
+			sourceTree = "<group>";
+		};
+		A1B2C3D4E5F6000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1B2C3D4E5F6000000000009 /* KotobaCore.app */,
+				A1B2C3D4E5F600000000000A /* KotobaCoreCore.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A1B2C3D4E5F6000000000007 /* KotobaCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F6000000000017 /* Build configuration list for PBXNativeTarget "KotobaCore" */;
+			buildPhases = (
+				A1B2C3D4E5F600000000000B /* Sources */,
+				A1B2C3D4E5F600000000000D /* Frameworks */,
+				A1B2C3D4E5F600000000000C /* Resources */,
+				A1B2C3D4E5F600000000000E /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1B2C3D4E5F6000000000012 /* PBXTargetDependency */,
+			);
+			name = KotobaCore;
+			productName = KotobaCore;
+			productReference = A1B2C3D4E5F6000000000009 /* KotobaCore.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A1B2C3D4E5F6000000000008 /* KotobaCoreCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1B2C3D4E5F6000000000018 /* Build configuration list for PBXNativeTarget "KotobaCoreCore" */;
+			buildPhases = (
+				A1B2C3D4E5F600000000000F /* Sources */,
+				A1B2C3D4E5F6000000000011 /* Frameworks */,
+				A1B2C3D4E5F6000000000010 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = KotobaCoreCore;
+			productName = KotobaCoreCore;
+			productReference = A1B2C3D4E5F600000000000A /* KotobaCoreCore.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A1B2C3D4E5F6000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+			};
+			buildConfigurationList = A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "KotobaCore" */;
+			compatibilityVersion = "Xcode 15.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				ru,
+				Base,
+			);
+			mainGroup = A1B2C3D4E5F6000000000002 /* KotobaCore */;
+			productRefGroup = A1B2C3D4E5F6000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A1B2C3D4E5F6000000000008 /* KotobaCoreCore */,
+				A1B2C3D4E5F6000000000007 /* KotobaCore */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1B2C3D4E5F600000000000C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F00D00000000000000000101 /* Sources/KotobaCoreApp/Resources/Licenses/CC-BY-SA-4.0.txt in Resources */,
+				F00D00000000000000000102 /* Sources/KotobaCoreApp/Resources/Licenses/EDRDG-license.txt in Resources */,
+				F00D00000000000000000103 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-DTD-documentation.txt in Resources */,
+				F00D00000000000000000104 /* Sources/KotobaCoreApp/Resources/Licenses/KANJIDIC2-overview.txt in Resources */,
+				F00D00000000000000000105 /* Sources/KotobaCoreApp/Resources/Licenses/THIRD_PARTY_NOTICES.txt in Resources */,
+				F00D00000000000000000106 /* Sources/KotobaCoreApp/Resources/Licenses/JMdict-DTD-documentation.txt in Resources */,
+				F00D00000000000000000107 /* Sources/KotobaCoreApp/Resources/Licenses/KotobaCore-MIT.txt in Resources */,
+				A1B2C3D4E5F600000000005D /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md in Resources */,
+				A1B2C3D4E5F600000000005E /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json in Resources */,
+				A1B2C3D4E5F600000000005F /* Sources/KotobaCoreApp/Resources/BuiltinDictionaries/resources_manifest.json in Resources */,
+				A1B2C3D4E5F6000000000060 /* Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json in Resources */,
+				A1B2C3D4E5F6000000000061 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_cards.json in Resources */,
+				A1B2C3D4E5F6000000000062 /* Sources/KotobaCoreApp/Resources/Kanji/kanji_details.json in Resources */,
+				A1B2C3D4E5F6000000000063 /* Sources/KotobaCoreApp/Resources/Reference/reference_en.json in Resources */,
+				A1B2C3D4E5F6000000000064 /* Sources/KotobaCoreApp/Resources/Reference/reference_ru.json in Resources */,
+				A1B2C3D4E5F6000000000065 /* Sources/KotobaCoreApp/Resources/Sounds/answer_failure.wav in Resources */,
+				A1B2C3D4E5F6000000000066 /* Sources/KotobaCoreApp/Resources/Sounds/answer_success.wav in Resources */,
+				A1B2C3D4E5F6000000000067 /* Sources/KotobaCoreApp/Resources/en.lproj/Localizable.strings in Resources */,
+				A1B2C3D4E5F6000000000068 /* Sources/KotobaCoreApp/Resources/ru.lproj/Localizable.strings in Resources */,
+				A1B2C3D4E5F6000000000069 /* Packaging/AppIcon.icns in Resources */,
+				A1B2C3D4E5F600000000006A /* Packaging/Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F6000000000010 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A1B2C3D4E5F600000000000B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F600000000005C /* Sources/KotobaCoreApp/KotobaCoreApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1B2C3D4E5F600000000000F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1B2C3D4E5F6000000000043 /* Sources/KotobaCoreCore/Backup/BackupService.swift in Sources */,
+				A1B2C3D4E5F6000000000044 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryInstaller.swift in Sources */,
+				A1B2C3D4E5F6000000000045 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryLoader.swift in Sources */,
+				A1B2C3D4E5F6000000000046 /* Sources/KotobaCoreCore/BuiltinDictionaries/BuiltinDictionaryValidator.swift in Sources */,
+				A1B2C3D4E5F6000000000047 /* Sources/KotobaCoreCore/CSV/CSVImportService.swift in Sources */,
+				A1B2C3D4E5F6000000000048 /* Sources/KotobaCoreCore/CSV/CSVParser.swift in Sources */,
+				A1B2C3D4E5F6000000000049 /* Sources/KotobaCoreCore/CSV/CSVWordCodec.swift in Sources */,
+				A1B2C3D4E5F600000000004A /* Sources/KotobaCoreCore/DevSeed/DevSeedFactory.swift in Sources */,
+				A1B2C3D4E5F600000000004B /* Sources/KotobaCoreCore/Dictionary/BuiltinWordOverrideResolver.swift in Sources */,
+				A1B2C3D4E5F600000000004C /* Sources/KotobaCoreCore/Dictionary/DictionarySearch.swift in Sources */,
+				A1B2C3D4E5F600000000004D /* Sources/KotobaCoreCore/Dictionary/WordBulkOperations.swift in Sources */,
+				A1B2C3D4E5F600000000004E /* Sources/KotobaCoreCore/Grammar/GrammarPoint.swift in Sources */,
+				A1B2C3D4E5F600000000004F /* Sources/KotobaCoreCore/Models.swift in Sources */,
+				A1B2C3D4E5F6000000000050 /* Sources/KotobaCoreCore/Persistence/BuiltinWordOverrideRepository.swift in Sources */,
+				A1B2C3D4E5F6000000000051 /* Sources/KotobaCoreCore/Persistence/SQLiteWordStore.swift in Sources */,
+				A1B2C3D4E5F6000000000052 /* Sources/KotobaCoreCore/Persistence/SessionRepository.swift in Sources */,
+				A1B2C3D4E5F6000000000053 /* Sources/KotobaCoreCore/Persistence/SettingsRepository.swift in Sources */,
+				A1B2C3D4E5F6000000000054 /* Sources/KotobaCoreCore/Persistence/WordRepository.swift in Sources */,
+				A1B2C3D4E5F6000000000055 /* Sources/KotobaCoreCore/SRS/SRSScheduler.swift in Sources */,
+				A1B2C3D4E5F6000000000056 /* Sources/KotobaCoreCore/Session/AnswerOptionGenerator.swift in Sources */,
+				A1B2C3D4E5F6000000000057 /* Sources/KotobaCoreCore/Session/SessionPlanner.swift in Sources */,
+				A1B2C3D4E5F6000000000058 /* Sources/KotobaCoreCore/Statistics/StatisticsService.swift in Sources */,
+				A1B2C3D4E5F6000000000059 /* Sources/KotobaCoreCore/Utilities/DateCoding.swift in Sources */,
+				A1B2C3D4E5F600000000005A /* Sources/KotobaCoreCore/Validation/JapaneseTextSanitizer.swift in Sources */,
+				A1B2C3D4E5F600000000005B /* Sources/KotobaCoreCore/Validation/WordValidator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1B2C3D4E5F6000000000012 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A1B2C3D4E5F6000000000008 /* KotobaCoreCore */;
+			targetProxy = A1B2C3D4E5F6000000000013 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A1B2C3D4E5F600000000006B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F600000000006C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = auto;
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = debugging;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F600000000006D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Packaging/Info.plist;
+				"INFOPLIST_FILE[sdk=iphoneos*]" = "Packaging/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "Packaging/Info-iOS.plist";
+				INSTALL_PATH = "@rpath";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.KotobaCore;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F600000000006E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Packaging/Info.plist;
+				"INFOPLIST_FILE[sdk=iphoneos*]" = "Packaging/Info-iOS.plist";
+				"INFOPLIST_FILE[sdk=iphonesimulator*]" = "Packaging/Info-iOS.plist";
+				INSTALL_PATH = "@rpath";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.KotobaCore;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A1B2C3D4E5F600000000006F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "@rpath";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.KotobaCoreCore;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		A1B2C3D4E5F6000000000070 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "@rpath";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lsqlite3",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.KotobaCoreCore;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SUPPORTED_PLATFORMS = "macosx iphoneos iphonesimulator";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A1B2C3D4E5F6000000000016 /* Build configuration list for PBXProject "KotobaCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000006B /* Debug */,
+				A1B2C3D4E5F600000000006C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F6000000000017 /* Build configuration list for PBXNativeTarget "KotobaCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000006D /* Debug */,
+				A1B2C3D4E5F600000000006E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1B2C3D4E5F6000000000018 /* Build configuration list for PBXNativeTarget "KotobaCoreCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1B2C3D4E5F600000000006F /* Debug */,
+				A1B2C3D4E5F6000000000070 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A1B2C3D4E5F6000000000001 /* Project object */;
+}

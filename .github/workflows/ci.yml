@@ -1,0 +1,19 @@
+name: macOS checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: swift build
+      - run: swift run KotobaCoreCoreTestRunner
+      - run: swift run KotobaCoreDictionaryTool validate Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json
+      - run: python3 -m unittest discover -s Tests/ResourceChecks
+      - run: swift Scripts/check_learning_data.swift
+      - run: Scripts/package_app.sh
+      - run: swift Scripts/check_packaged_resources.swift
+      - run: python3 Scripts/check_bundle_privacy.py dist/KotobaCore.app

@@ -1,0 +1,439 @@
+{
+  "version": "2026.11-openjlpt-reference-0d1d341",
+  "categories": [
+    {
+      "id": "words",
+      "title": "Words and Phrases",
+      "sections": [
+        {
+          "title": "Positions",
+          "headers": [
+            "Word",
+            "Reading",
+            "Meaning",
+            "Example"
+          ],
+          "rows": [
+            [
+              "上",
+              "うえ",
+              "above; on",
+              "冷蔵庫の上に小さな時計を置きました。"
+            ],
+            [
+              "下",
+              "した",
+              "below; under",
+              "棚の下に古い靴をしまいました。"
+            ],
+            [
+              "前",
+              "まえ",
+              "in front of",
+              "映画館の前に友達が立っています。"
+            ],
+            [
+              "後ろ",
+              "うしろ",
+              "behind",
+              "椅子の後ろに傘を置きました。"
+            ],
+            [
+              "中",
+              "なか",
+              "inside",
+              "引き出しの中に鍵を入れました。"
+            ],
+            [
+              "外",
+              "そと",
+              "outside",
+              "窓の外に白い雲が見えます。"
+            ],
+            [
+              "左",
+              "ひだり",
+              "left side",
+              "この道の左に小さな池があります。"
+            ],
+            [
+              "右",
+              "みぎ",
+              "right side",
+              "郵便局は橋の右にあります。"
+            ],
+            [
+              "近く",
+              "ちかく",
+              "nearby",
+              "川の近くに白い鳥がいました。"
+            ],
+            [
+              "間",
+              "あいだ",
+              "between; interval",
+              "二つの建物の間に木が生えています。"
+            ]
+          ]
+        },
+        {
+          "title": "In conversation",
+          "headers": [
+            "Phrase",
+            "Meaning",
+            "Situation"
+          ],
+          "rows": [
+            [
+              "助かりました",
+              "that helped me",
+              "after receiving help"
+            ],
+            [
+              "もう少し安いものはありますか",
+              "do you have something a little cheaper?",
+              "while shopping"
+            ],
+            [
+              "ここに座ってもいいですか",
+              "may I sit here?",
+              "before sitting down"
+            ],
+            [
+              "道を教えていただけますか",
+              "could you tell me the way?",
+              "asking for directions"
+            ],
+            [
+              "少し考えさせてください",
+              "please give me a moment to think",
+              "before deciding"
+            ],
+            [
+              "お先にどうぞ",
+              "after you",
+              "letting someone go first"
+            ],
+            [
+              "後で連絡します",
+              "I will contact you later",
+              "arranging contact"
+            ],
+            [
+              "聞こえませんでした",
+              "I did not hear that",
+              "when you did not hear"
+            ],
+            [
+              "写真を撮ってもいいですか",
+              "may I take a photograph?",
+              "before taking a picture"
+            ],
+            [
+              "今日はありがとうございました",
+              "thank you for today",
+              "when parting"
+            ]
+          ]
+        },
+        {
+          "title": "Repeated expressions",
+          "headers": [
+            "Form",
+            "Romaji",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "いちいち",
+              "ichiichi",
+              "one by one; every single time"
+            ],
+            [
+              "いやいや",
+              "iyaiya",
+              "reluctantly"
+            ],
+            [
+              "いよいよ",
+              "iyoiyo",
+              "finally; increasingly"
+            ],
+            [
+              "いらいら",
+              "iraira",
+              "feel irritated; be on edge"
+            ],
+            [
+              "いろいろ",
+              "iroiro",
+              "various; a variety of"
+            ],
+            [
+              "うろうろ",
+              "urouro",
+              "wander around aimlessly"
+            ],
+            [
+              "おどおど",
+              "odoodo",
+              "timidly; apprehensively"
+            ],
+            [
+              "しばしば",
+              "shibashiba",
+              "often; repeatedly"
+            ],
+            [
+              "ずるずる",
+              "zuruzuru",
+              "dragging; dragging on"
+            ],
+            [
+              "ぜんぜん",
+              "zenzen",
+              "not at all; usually with a negative"
+            ],
+            [
+              "そろそろ",
+              "sorosoro",
+              "soon; gradually"
+            ],
+            [
+              "たびたび",
+              "tabitabi",
+              "frequently; repeatedly"
+            ],
+            [
+              "たまたま",
+              "tamatama",
+              "by chance; accidentally"
+            ],
+            [
+              "だぶだぶ",
+              "dabudabu",
+              "baggy; loose-fitting"
+            ],
+            [
+              "だんだん",
+              "dandan",
+              "gradually"
+            ],
+            [
+              "ちょくちょく",
+              "chokuchoku",
+              "often; every so often"
+            ],
+            [
+              "とうとう",
+              "toutou",
+              "finally; in the end"
+            ],
+            [
+              "どきどき",
+              "dokidoki",
+              "heart pounding"
+            ],
+            [
+              "どんどん",
+              "dondon",
+              "rapidly and steadily; more and more"
+            ],
+            [
+              "にこにこ",
+              "nikoniko",
+              "with a smile"
+            ],
+            [
+              "のろのろ",
+              "noronoro",
+              "slowly; sluggishly"
+            ],
+            [
+              "はきはき",
+              "hakihaki",
+              "clearly and distinctly"
+            ],
+            [
+              "ぴかぴか",
+              "pikapika",
+              "sparkling; shiny"
+            ],
+            [
+              "ふわふわ",
+              "fuwafuwa",
+              "soft and fluffy"
+            ],
+            [
+              "ぶかぶか",
+              "bukabuka",
+              "too large; loose-fitting"
+            ],
+            [
+              "ぶつぶつ",
+              "butsubutsu",
+              "muttering complaints"
+            ],
+            [
+              "ぶらぶら",
+              "burabura",
+              "wander aimlessly; dangle"
+            ],
+            [
+              "ぺこぺこ",
+              "pekopeko",
+              "very hungry; bowing repeatedly"
+            ],
+            [
+              "ぼつぼつ",
+              "botsubotsu",
+              "gradually; here and there"
+            ],
+            [
+              "まあまあ",
+              "maamaa",
+              "so-so; reasonably"
+            ],
+            [
+              "まごまご",
+              "magomago",
+              "be confused; hesitate"
+            ],
+            [
+              "ますます",
+              "masumasu",
+              "more and more; increasingly"
+            ],
+            [
+              "まちまち",
+              "machimachi",
+              "varying; inconsistent"
+            ],
+            [
+              "わざわざ",
+              "wazawaza",
+              "especially; going out of one’s way"
+            ],
+            [
+              "バイバイ",
+              "baibai",
+              "bye-bye"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "particles",
+      "title": "Particles and Links",
+      "sections": [
+        {
+          "title": "Common particles",
+          "notes": [
+            "は sets a topic or contrast: 春は暖かいです。 As a particle it is pronounced wa.",
+            "が marks a subject or identifies who or what: 誰が来ますか。",
+            "を marks a direct object and, with some motion verbs, a route: 橋を渡ります。",
+            "に can mark time, a recipient, or a destination: 友達に手紙を送ります。",
+            "で can mark where an action occurs or the means used: 鉛筆で書きます。",
+            "へ after a place marks direction and is pronounced e as a particle: 港へ向かいます。",
+            "と joins an exhaustive list, marks company, or introduces a quotation: 先生と話します。",
+            "も adds “also”; with a quantity it can emphasize the amount: 四人も来ました。",
+            "から marks a starting point and まで an endpoint: 月曜日から金曜日まで働きます。"
+          ]
+        },
+        {
+          "title": "Demonstratives",
+          "headers": [
+            "Series",
+            "Meaning",
+            "Usage"
+          ],
+          "rows": [
+            [
+              "これ / それ / あれ / どれ",
+              "this / that / that over there / which thing",
+              "stand alone"
+            ],
+            [
+              "この / その / あの / どの",
+              "this / that / that over there / which",
+              "come before a noun"
+            ],
+            [
+              "ここ / そこ / あそこ / どこ",
+              "here / there / over there / where",
+              "refer to a place"
+            ],
+            [
+              "こちら / そちら / あちら / どちら",
+              "this / that / that over there / which direction",
+              "polite terms for direction, place, or person"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time_numbers",
+      "title": "Numbers and Time",
+      "sections": [
+        {
+          "title": "Numbers",
+          "notes": [
+            "Zero may be read れい or ゼロ depending on context.",
+            "One to five: いち、に、さん、よん／し、ご.",
+            "Six to ten: ろく、なな／しち、はち、きゅう／く、じゅう.",
+            "Hundreds include ひゃく, さんびゃく, ろっぴゃく and はっぴゃく; notice the sound changes.",
+            "For thousands, compare せん, さんぜん and はっせん.",
+            "一万（いちまん） is ten thousand; larger number units occur at four-digit intervals."
+          ]
+        },
+        {
+          "title": "Days of the week",
+          "headers": [
+            "Day",
+            "Reading",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "月曜日",
+              "げつようび",
+              "Monday"
+            ],
+            [
+              "火曜日",
+              "かようび",
+              "Tuesday"
+            ],
+            [
+              "水曜日",
+              "すいようび",
+              "Wednesday"
+            ],
+            [
+              "木曜日",
+              "もくようび",
+              "Thursday"
+            ],
+            [
+              "金曜日",
+              "きんようび",
+              "Friday"
+            ],
+            [
+              "土曜日",
+              "どようび",
+              "Saturday"
+            ],
+            [
+              "日曜日",
+              "にちようび",
+              "Sunday"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

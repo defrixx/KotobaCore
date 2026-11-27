@@ -1,0 +1,52 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Xcode
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+
+# Build products
+dist/
+build/
+*.app
+*.dSYM/
+*.ipa
+*.pkg
+*.xcarchive
+
+# Logs and reports
+*.log
+*.xcresult
+
+# Local editor state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local app/runtime data
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Python development checks
+__pycache__/
+*.py[cod]

@@ -1,0 +1,19 @@
+{
+  "dictionaryVersion": "2026.11-openjlpt-vocabulary-pos7-0d1d341",
+  "generatedAt": "2026-11-27T00:00:00.000Z",
+  "files": [
+    {
+      "path": "builtin_dictionary.json",
+      "byteCount": 575555,
+      "sha256": "0d0c16ebcae6c13f3f3068379c4da7cef2d9302d2b5e6f11cd54c524474bcb07",
+      "wordCount": 500
+    }
+  ],
+  "levelCounts": {
+    "N1": 100,
+    "N2": 100,
+    "N3": 100,
+    "N4": 100,
+    "N5": 100
+  }
+}
