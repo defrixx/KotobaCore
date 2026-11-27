@@ -49,6 +49,7 @@ private enum AppResourceBundles {
     }
 }
 
+@MainActor
 private enum AnswerSoundPlayer {
     #if os(macOS)
     private static let successSound = NSSound(named: NSSound.Name("Glass"))
@@ -2042,6 +2043,10 @@ struct ContentView: View {
     @State private var selectedSection: AppSection = .study
 
     var body: some View {
+        filePresentationContent
+    }
+
+    private var rootContent: some View {
         Group {
             if !model.isLoaded {
                 LoadingView(statusKey: model.loadingStatusKey)
@@ -2072,6 +2077,10 @@ struct ContentView: View {
                 #endif
             }
         }
+    }
+
+    private var lifecycleContent: some View {
+        rootContent
             .onAppear {
                 if selectedSection != model.selectedSection {
                     selectedSection = model.selectedSection
@@ -2109,6 +2118,10 @@ struct ContentView: View {
                     selectedSection = newValue
                 }
             }
+    }
+
+    private var modalContent: some View {
+        lifecycleContent
             .sheet(isPresented: $model.isShowingWordEditor) {
                 WordEditorView(existingWord: model.editingWord)
                     .environmentObject(model)
@@ -2155,6 +2168,10 @@ struct ContentView: View {
             } message: {
                 Text(model.errorMessage ?? "")
             }
+    }
+
+    private var filePresentationContent: some View {
+        modalContent
             .fileImporter(
                 isPresented: Binding(
                     get: { model.pendingFileImport != nil },
