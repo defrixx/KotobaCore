@@ -1,6 +1,35 @@
 # KotobaCore
 
-KotobaCore is a local macOS SwiftUI app for Japanese SRS study.
+KotobaCore is a local-first Japanese learning app for macOS, built with SwiftUI. It combines spaced repetition (SRS), a personal dictionary, and structured reference material in one offline workspace.
+
+## Who it is for
+
+- Beginners learning hiragana, katakana, and their first words and kanji.
+- JLPT learners from N5 to N1 who want a structured vocabulary and kanji review routine.
+- Independent learners who prefer managing their own cards and studying without an account or internet connection.
+
+## Features
+
+- Spaced repetition for vocabulary and kanji, with scheduled reviews and progress tracking.
+- 500 built-in vocabulary cards (100 per JLPT level), plus kanji cards and detailed readings, meanings, and examples.
+- Searchable dictionary with custom entries, editing, filters, and archive support.
+- Grammar reference, kana practice, and bilingual Japanese learning reference materials.
+- English and Russian interface and learning content.
+- Study statistics and session history.
+- CSV import and export, local SQLite storage, and validated backup and restore.
+- Offline use: no account, cloud service, or telemetry required.
+
+The JLPT level assignments are unofficial study aids, not an official syllabus or a complete exam preparation course.
+
+## Getting started
+
+1. Install Xcode with a Swift 6 toolchain on macOS 14 or later.
+2. Clone or download this repository from GitHub and open Terminal in the repository directory.
+3. Run `swift run KotobaCore` to launch the app directly from source, or use `Scripts/package_app.sh` to create a local app bundle.
+4. After packaging, open `dist/KotobaCore.app` in Finder. You can copy it to your Applications folder for future launches. The locally built bundle is ad-hoc signed, not notarized for external distribution.
+5. Open the app, choose your study section and level, study new cards, and return regularly for scheduled reviews.
+
+No separate dictionary download or account registration is needed. The bundled learning content is installed locally on first launch.
 
 ## License and content
 
