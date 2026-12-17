@@ -29,7 +29,9 @@ via OpenJLPT commit `0d1d3410bec90bd4098a7c72de820543cb4f707c`.
 OpenJLPT reports KANJIDIC2 database version 2026-272, created 2026-09-29;
 this is its declaration, not an independent hash of the original database.
 KotobaCore selects and reformats records, adds Russian meanings and separately
-written word examples, and assigns new identifiers.
+written word examples, and assigns new identifiers. The English learner-facing
+glosses were edited for clarity and usage; the raw source glosses are retained
+separately in the kanji detail resource.
 
 Copyright © James William Breen and the Electronic Dictionary Research and
 Development Group. KANJIDIC2 and derived data are available under the
@@ -64,8 +66,8 @@ KotobaCore selects 100 vocabulary entries per level, assigns new IDs and adds
 separately written Russian and English meanings and examples. The supplied
 vocabulary examples do not use OpenJLPT's Tatoeba example fields. The adapted
 data is distributed under CC BY-SA 4.0; the application code is separately
-licensed under MIT. The translations and examples were reviewed by their
-author without independent review. The bilingual reference also uses a
+licensed under MIT. The English study text received an editorial pass against the Japanese
+entries and examples; no independent human linguistic review is claimed. The bilingual reference also uses a
 mechanically selected set of 35 repeated expressions and their romanizations
 from the same OpenJLPT vocabulary snapshot, with separately written meanings;
 its other explanations and examples were written for KotobaCore.
@@ -74,3 +76,11 @@ EDRDG requests a regular update procedure for applications using its data.
 The project's proposed maintainer process is documented in
 [maintaining third-party data](Docs/update-third-party-data.md); the existence
 of the procedure does not establish that future checks have taken place.
+
+## KotobaCore editorial additions
+
+The 25 foundational vocabulary entries, their examples and translations, and the
+original 〜てよかった grammar entry and example were written for KotobaCore.
+These learning-data additions are released under CC BY-SA 4.0, not attributed
+to OpenJLPT or to the user’s private learning materials. Level placement is
+editorial and the set is not an official or comprehensive JLPT syllabus.

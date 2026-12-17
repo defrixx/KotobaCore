@@ -102,6 +102,12 @@ public enum AppLanguage: String, Codable, CaseIterable, Sendable {
     case system
     case ru
     case en
+
+    /// Resolves the saved preference without losing the user's explicit choice.
+    public func resolved(systemLocale: Locale = Locale(identifier: Locale.preferredLanguages.first ?? Locale.current.identifier)) -> AppLanguage {
+        guard self == .system else { return self }
+        return systemLocale.language.languageCode?.identifier == "ru" ? .ru : .en
+    }
 }
 
 public struct Word: Identifiable, Codable, Equatable, Sendable {
@@ -275,7 +281,7 @@ public struct Word: Identifiable, Codable, Equatable, Sendable {
 
 public extension Word {
     func localizedTranslation(for language: AppLanguage) -> String {
-        switch language {
+        switch language.resolved() {
         case .en:
             translationEN.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? translationRU : translationEN
         case .system, .ru:
@@ -284,7 +290,7 @@ public extension Word {
     }
 
     func localizedDefinition(for language: AppLanguage) -> String {
-        switch language {
+        switch language.resolved() {
         case .en:
             definitionEN.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? definitionRU : definitionEN
         case .system, .ru:
@@ -293,7 +299,7 @@ public extension Word {
     }
 
     func localizedExampleTranslation(for language: AppLanguage) -> String {
-        switch language {
+        switch language.resolved() {
         case .en:
             exampleEN.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? exampleRU : exampleEN
         case .system, .ru:
@@ -467,7 +473,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         newWordOrder: NewWordOrder = .jlpt,
         newWordSourcePriority: NewWordSourcePriority = .userFirst,
         theme: AppTheme = .system,
-        language: AppLanguage = .ru,
+        language: AppLanguage = .system,
         favoriteGrammarIDs: Set<String> = []
     ) {
         self.activeLevels = activeLevels
@@ -523,7 +529,7 @@ public struct AppSettings: Codable, Equatable, Sendable {
         newWordOrder = try container.decodeIfPresent(NewWordOrder.self, forKey: .newWordOrder) ?? .jlpt
         newWordSourcePriority = try container.decodeIfPresent(NewWordSourcePriority.self, forKey: .newWordSourcePriority) ?? .userFirst
         theme = try container.decodeIfPresent(AppTheme.self, forKey: .theme) ?? .system
-        language = try container.decodeIfPresent(AppLanguage.self, forKey: .language) ?? .ru
+        language = try container.decodeIfPresent(AppLanguage.self, forKey: .language) ?? .system
         favoriteGrammarIDs = try container.decodeIfPresent(Set<String>.self, forKey: .favoriteGrammarIDs) ?? []
     }
 }

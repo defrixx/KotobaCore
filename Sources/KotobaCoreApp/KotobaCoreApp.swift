@@ -395,11 +395,11 @@ private extension View {
 }
 
 enum L10n {
-    nonisolated(unsafe) private static var languageCode = resolvedLanguageCode(for: .system)
+    nonisolated(unsafe) private static var languageCode = AppLanguage.system.resolved().rawValue
     nonisolated(unsafe) private static var cache: [String: [String: String]] = [:]
 
     static func setLanguage(_ language: AppLanguage) {
-        languageCode = resolvedLanguageCode(for: language)
+        languageCode = language.resolved().rawValue
     }
 
     static func text(_ key: String) -> String {
@@ -410,17 +410,6 @@ enum L10n {
 
     static func format(_ key: String, _ arguments: CVarArg...) -> String {
         String(format: text(key), locale: Locale(identifier: languageCode), arguments: arguments)
-    }
-
-    private static func resolvedLanguageCode(for language: AppLanguage) -> String {
-        switch language {
-        case .system:
-            Locale.current.language.languageCode?.identifier == "en" ? "en" : "ru"
-        case .ru:
-            "ru"
-        case .en:
-            "en"
-        }
     }
 
     private static func localizedStrings(for languageCode: String) -> [String: String] {
@@ -527,6 +516,7 @@ final class AppModel: ObservableObject {
     private(set) var store: SQLiteWordStore?
     let databaseURL: URL
     let reportsURL: URL
+    var contentLanguage: AppLanguage { settings.language.resolved() }
     private let scheduler = SRSScheduler()
 
     init() {
@@ -1002,8 +992,8 @@ final class AppModel: ObservableObject {
         do {
             let normalizedSettings = settings.normalizedForUserInterface
             let saved = try SettingsMutation.savePreferences(normalizedSettings, repository: store)
-            settings = saved
             L10n.setLanguage(saved.language)
+            settings = saved
         } catch {
             errorMessage = String(describing: error)
         }
@@ -1050,12 +1040,22 @@ final class AppModel: ObservableObject {
         }
     }
 
-    func completeOnboarding(level: JLPTLevel) {
-        let activeLevels = JLPTLevel.allCases.filter { $0.rank >= level.rank }
-        settings.activeLevels = Set(activeLevels)
-        settings.onboardingLevel = level
-        settings.onboardingCompleted = true
-        saveSettings()
+    func completeOnboarding(level: JLPTLevel, language: AppLanguage) -> Bool {
+        guard let store else { return false }
+        var draft = settings
+        draft.activeLevels = Set(JLPTLevel.allCases.filter { $0.rank >= level.rank })
+        draft.onboardingLevel = level
+        draft.onboardingCompleted = true
+        draft.language = language
+        do {
+            let saved = try SettingsMutation.savePreferences(draft.normalizedForUserInterface, repository: store)
+            L10n.setLanguage(saved.language)
+            settings = saved
+            return true
+        } catch {
+            errorMessage = String(describing: error)
+            return false
+        }
     }
 
     func markFirstDueAnswer(correct: Bool) {
@@ -1084,8 +1084,8 @@ final class AppModel: ObservableObject {
             let answer = AnswerHistory(
                 sessionID: session.id,
                 wordID: word.id,
-                selectedAnswer: correct ? AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: settings.language)) : "",
-                correctAnswer: AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: settings.language)),
+                selectedAnswer: correct ? AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: contentLanguage)) : "",
+                correctAnswer: AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: contentLanguage)),
                 isCorrect: correct,
                 answeredAt: now,
                 direction: settings.defaultDirection,
@@ -1352,7 +1352,7 @@ final class AppModel: ObservableObject {
         }
 
         let data = try Data(contentsOf: url)
-        var payload = try BuiltinDictionaryLoader.loadPayload(from: data, exactCountPerLevel: true)
+        var payload = try BuiltinDictionaryLoader.loadPayload(from: data)
         let kanjiData = try Data(contentsOf: kanjiURL)
         let kanjiPayload = try BuiltinDictionaryLoader.loadPayload(from: kanjiData, requiredCountPerLevel: 1)
         payload = BuiltinDictionaryPayload(
@@ -2044,6 +2044,7 @@ struct PersistedReportStore {
 struct ContentView: View {
     @EnvironmentObject private var model: AppModel
     @State private var selectedSection: AppSection = .study
+    @State private var showsStarterStudy = false
 
     var body: some View {
         filePresentationContent
@@ -2054,26 +2055,34 @@ struct ContentView: View {
             if !model.isLoaded {
                 LoadingView(statusKey: model.loadingStatusKey)
             } else if !model.settings.onboardingCompleted {
-                OnboardingView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+                OnboardingView {
+                    selectedSection = .study
+                    showsStarterStudy = true
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
             } else {
                 #if os(iOS)
-                NavigationStack {
-                    AppSidebarView(selectedSection: $selectedSection)
-                        .id(model.settings.language)
-                        .navigationDestination(for: AppSection.self) { section in
-                            sectionDetail(section)
-                                .navigationBarTitleDisplayMode(.inline)
-                                .toolbarBackground(.visible, for: .navigationBar)
-                                .onAppear {
-                                    selectedSection = section
-                                }
-                        }
+                if showsStarterStudy {
+                    StudyView(cardTypes: [.vocabulary], finishStarter: { showsStarterStudy = false })
+                } else {
+                    NavigationStack {
+                        AppSidebarView(selectedSection: $selectedSection)
+                            .id(model.settings.language)
+                            .navigationDestination(for: AppSection.self) { section in
+                                sectionDetail(section)
+                                    .navigationBarTitleDisplayMode(.inline)
+                                    .toolbarBackground(.visible, for: .navigationBar)
+                                    .onAppear {
+                                        selectedSection = section
+                                    }
+                            }
+                    }
                 }
                 #else
                 NavigationSplitView {
                     AppSidebarView(selectedSection: $selectedSection)
                         .id(model.settings.language)
+                        .disabled(showsStarterStudy)
                 } detail: {
                     sectionDetail(selectedSection)
                 }
@@ -2202,7 +2211,7 @@ struct ContentView: View {
     private func sectionDetail(_ section: AppSection) -> some View {
         switch section {
         case .study:
-            VocabularyView()
+            VocabularyView(finishStarter: showsStarterStudy ? { showsStarterStudy = false } : nil)
         case .kanji:
             KanjiView()
         case .dictionary:
@@ -2301,6 +2310,8 @@ struct StudyView: View {
     private let readyIcon: String
     private let cardTypes: Set<CardType>
     private let allowedDirections: [CardDirection]
+    private let finishStarter: (() -> Void)?
+    @State private var hasAttemptedStarter = false
     @State private var studyMode: StudyMode = .mix
     @State private var taskMode: StudyTaskMode = .mixedSRS
     @State private var levelFilter: JLPTLevel?
@@ -2324,8 +2335,10 @@ struct StudyView: View {
         readyIcon: String = "rectangle.stack",
         cardTypes: Set<CardType> = [.vocabulary, .grammar, .phrase, .sentence],
         allowedDirections: [CardDirection] = CardDirection.allCases,
-        initialDirection: CardDirection = .kanjiToRU
+        initialDirection: CardDirection = .kanjiToRU,
+        finishStarter: (() -> Void)? = nil
     ) {
+        self.finishStarter = finishStarter
         self.titleKey = titleKey
         self.readyIcon = readyIcon
         self.cardTypes = cardTypes
@@ -2333,13 +2346,17 @@ struct StudyView: View {
         _direction = State(initialValue: initialDirection)
     }
 
-    private var dueNowCount: Int {
-        model.words.filter { word in
-            !word.isArchived &&
-            cardTypes.contains(word.cardType) &&
-            model.settings.activeLevels.contains(word.level) &&
-            word.isDue(at: Date())
-        }.count
+    private var activeFilterLevels: [JLPTLevel] {
+        JLPTLevel.allCases.filter { model.settings.activeLevels.contains($0) }
+    }
+
+    private func sessionCount(_ task: StudyTaskMode, now: Date) -> Int {
+        SessionPlanner().plan(
+            words: model.words,
+            request: SessionRequest(mode: studyMode, taskMode: task, level: levelFilter,
+                                    size: .all, settings: model.settings, cardTypes: cardTypes),
+            answers: model.answers, now: now
+        ).count
     }
 
     private var availableWords: [Word] {
@@ -2418,12 +2435,18 @@ struct StudyView: View {
                 VStack(alignment: .leading) {
                     Text(L10n.text(titleKey))
                         .font(.title.bold())
-                    Text(String(format: L10n.text("study.due_now_format"), dueNowCount))
+                    let now = Date()
+                    Text(L10n.format("study.new_today_format", sessionCount(.newOnly, now: now)))
+                        .foregroundStyle(.secondary)
+                    Text(L10n.format("study.review_today_format", sessionCount(.dueToday, now: now)))
                         .foregroundStyle(.secondary)
                 }
                 Spacer(minLength: 0)
             }
 
+            if let finishStarter, session == nil || completedSummary != nil {
+                Button(L10n.text("onboarding.open_app"), action: finishStarter)
+            }
             ScrollView {
                 Group {
                     if let session, currentIndex < plannedWords.count {
@@ -2447,7 +2470,18 @@ struct StudyView: View {
         .padding(studyOuterPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .iosNavigationBackHidden(session != nil)
+        .onChange(of: model.settings.activeLevels) { _, active in
+            if let levelFilter, !active.contains(levelFilter) { self.levelFilter = nil }
+        }
         .onAppear {
+            if finishStarter != nil && !hasAttemptedStarter {
+                hasAttemptedStarter = true
+                studyMode = .builtin
+                taskMode = .newOnly
+                levelFilter = model.settings.onboardingLevel
+                sessionSize = 10
+                startSession()
+            }
             let typeList = cardTypes.map(\.rawValue).sorted().joined(separator: ",")
             #if !os(iOS)
             AppLog.study.info("StudyView.appear title=\(titleKey, privacy: .private) cardTypes=\(typeList, privacy: .private) words=\(model.words.count, privacy: .private) kanjiDetails=\(model.kanjiDetails.count, privacy: .private)")
@@ -2504,7 +2538,7 @@ struct StudyView: View {
                 }
                 Picker(L10n.text("field.level"), selection: $levelFilter) {
                     Text(activeLevelFilterTitle).tag(nil as JLPTLevel?)
-                    ForEach(JLPTLevel.allCases, id: \.self) { Text($0.rawValue).tag($0 as JLPTLevel?) }
+                    ForEach(activeFilterLevels, id: \.self) { Text($0.rawValue).tag($0 as JLPTLevel?) }
                 }
             }
             HStack {
@@ -2562,7 +2596,7 @@ struct StudyView: View {
                 compactDivider
                 compactPickerRow(title: L10n.text("field.level"), value: levelFilter?.rawValue ?? activeLevelFilterTitle) {
                     Button(activeLevelFilterTitle) { levelFilter = nil }
-                    ForEach(JLPTLevel.allCases, id: \.self) { level in
+                    ForEach(activeFilterLevels, id: \.self) { level in
                         Button(level.rawValue) { levelFilter = level }
                     }
                 }
@@ -2670,6 +2704,18 @@ struct StudyView: View {
                             .font(.system(size: 44, weight: .semibold))
                             .multilineTextAlignment(.center)
                             .frame(maxWidth: .infinity)
+                        if word.cardType == .kanji, direction == .kanjiToHiragana,
+                           studyKanjiExample(for: word) != nil {
+                            Text(L10n.text("study.read_whole_word"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        if direction == .readingToKanji,
+                           prompt(for: word).filter({ $0 == "□" }).count > 1 {
+                            Text(L10n.text("study.same_missing_kanji"))
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
                         if let readingHint = visiblePromptReadingHint(for: word) {
                             Text(readingHint)
                                 .foregroundStyle(.secondary)
@@ -2679,7 +2725,6 @@ struct StudyView: View {
                         }
                     }
                     .onHover { isPromptHovered = $0 }
-                    .help(promptReadingHelp(for: word))
                     Text(word.level.rawValue)
                         .font(.caption.weight(.semibold))
                         .padding(.horizontal, 8)
@@ -2697,7 +2742,7 @@ struct StudyView: View {
                         Label(L10n.text("study.answer_revealed"), systemImage: "eye")
                             .font(.headline)
                     }
-                    Text(String(format: L10n.text("study.answer_format"), answer(for: word)))
+                    Text(String(format: L10n.text("study.answer_format"), revealedAnswer(for: word)))
                     if model.settings.showDefinitionAfterAnswer, let definition = visibleDefinition(for: word) {
                         Text(definition)
                             .foregroundStyle(.secondary)
@@ -2720,7 +2765,7 @@ struct StudyView: View {
                                 VStack(alignment: .leading, spacing: 2) {
                                     Text("\(example.word)  \(example.reading)")
                                         .font(.headline)
-                                    Text(example.localizedMeaning(for: model.settings.language))
+                                    Text(example.localizedMeaning(for: model.contentLanguage))
                                         .foregroundStyle(.secondary)
                                 }
                                 .fixedSize(horizontal: false, vertical: true)
@@ -3159,11 +3204,14 @@ struct StudyView: View {
         case .ruToKanji:
             return studyTranslation(for: word)
         case .kanjiToHiragana:
-            return word.wordKanji
+            return studyKanjiExample(for: word)?.word ?? word.wordKanji
         case .readingToKanji:
-            if word.cardType == .kanji, let detail = model.kanjiDetail(for: word) {
-                let summary = detail.readingSummary
-                if !summary.isEmpty { return summary }
+            if let example = studyKanjiExample(for: word) {
+                let masked = example.word.replacingOccurrences(of: word.wordKanji, with: "□")
+                return "\(example.reading)  \(masked)"
+            }
+            if word.cardType == .kanji {
+                return "\(word.wordHiragana) — \(studyTranslation(for: word))"
             }
             return word.wordHiragana
         case .mixed:
@@ -3180,35 +3228,44 @@ struct StudyView: View {
         case .readingToKanji:
             return word.wordKanji
         case .kanjiToHiragana:
-            if word.cardType == .kanji, let detail = model.kanjiDetail(for: word) {
-                let summary = detail.readingSummary
-                if !summary.isEmpty { return summary }
-            }
-            return word.wordHiragana
+            return studyKanjiExample(for: word)?.reading ?? word.wordHiragana
         }
     }
 
     private func visiblePromptReadingHint(for word: Word) -> String? {
-        guard model.settings.showFurigana else { return nil }
-        guard direction != .hiraganaToRU else { return nil }
-        guard isPromptHovered || isAnswerRevealed || selectedAnswer != nil else { return nil }
-        let hint = promptReadingHelp(for: word).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard model.settings.showFurigana, isPromptHovered,
+              !isAnswerRevealed, selectedAnswer == nil else { return nil }
+        // Only show hints under a written question when reading is not the answer.
+        guard direction == .kanjiToRU || direction == .mixed else { return nil }
+        let hint = word.wordHiragana.trimmingCharacters(in: .whitespacesAndNewlines)
         return hint.isEmpty ? nil : hint
     }
 
-    private func promptReadingHelp(for word: Word) -> String {
-        if word.cardType == .kanji, let detail = model.kanjiDetail(for: word) {
-            let summary = detail.readingSummary
-            if !summary.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                return summary
-            }
+    private func studyKanjiExample(for word: Word) -> KanjiExample? {
+        guard word.cardType == .kanji, !word.wordKanji.isEmpty else { return nil }
+        return visibleKanjiExamples(for: word)?.first { example in
+            example.word.contains(word.wordKanji) &&
+                WordValidator.isValidHiraganaReading(example.reading)
         }
-        return word.wordHiragana
+    }
+
+    private func revealedAnswer(for word: Word) -> String {
+        let base = "\(word.wordKanji)（\(word.wordHiragana)） — \(studyTranslation(for: word))"
+        guard let example = studyKanjiExample(for: word) else { return base }
+        let meaning = example.localizedMeaning(for: model.contentLanguage)
+        switch direction {
+        case .kanjiToHiragana:
+            return "\(example.word)（\(example.reading)） — \(meaning)"
+        case .readingToKanji:
+            return "\(word.wordKanji)：\(example.word)（\(example.reading)） — \(meaning)"
+        default:
+            return base
+        }
     }
 
     private func visibleDefinition(for word: Word) -> String? {
         guard word.cardType != .kanji else { return nil }
-        let definition = word.localizedDefinition(for: model.settings.language).trimmingCharacters(in: .whitespacesAndNewlines)
+        let definition = word.localizedDefinition(for: model.contentLanguage).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !definition.isEmpty else { return nil }
         guard !isNoisyStudyText(definition) else { return nil }
         guard definition != studyTranslation(for: word) else { return nil }
@@ -3218,7 +3275,7 @@ struct StudyView: View {
     private func visibleExample(for word: Word) -> (jp: String, translation: String)? {
         guard word.cardType != .kanji else { return nil }
         let jp = word.exampleJP.trimmingCharacters(in: .whitespacesAndNewlines)
-        let translation = word.localizedExampleTranslation(for: model.settings.language).trimmingCharacters(in: .whitespacesAndNewlines)
+        let translation = word.localizedExampleTranslation(for: model.contentLanguage).trimmingCharacters(in: .whitespacesAndNewlines)
         guard !jp.isEmpty || !translation.isEmpty else { return nil }
         guard !isNoisyStudyText(jp), !isNoisyStudyText(translation) else { return nil }
         return (jp, translation)
@@ -3230,7 +3287,7 @@ struct StudyView: View {
             .filter {
                 !$0.word.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
                 !$0.reading.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty &&
-                !$0.localizedMeaning(for: model.settings.language).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                !$0.localizedMeaning(for: model.contentLanguage).trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             }
             .prefix(3)
         return examples.isEmpty ? nil : Array(examples)
@@ -3243,25 +3300,24 @@ struct StudyView: View {
     }
 
     private func studyTranslation(for word: Word) -> String {
-        AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: model.settings.language))
+        AnswerOptionGenerator.studyTranslation(from: word.localizedTranslation(for: model.contentLanguage))
     }
 
     private func makeOptions(for word: Word, candidates: [Word]) -> [AnswerOption] {
-        let correctText = answer(for: word).trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !correctText.isEmpty else { return [] }
-        var seen = Set([correctText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()])
-        let distractors = candidates.shuffled().compactMap { candidate -> AnswerOption? in
-            guard candidate.id != word.id, !candidate.isArchived, candidate.status != .suspended else { return nil }
-            let text = answer(for: candidate).trimmingCharacters(in: .whitespacesAndNewlines)
-            let normalized = text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-            guard !normalized.isEmpty, !seen.contains(normalized) else { return nil }
-            seen.insert(normalized)
-            return AnswerOption(text: text, definition: candidate.localizedDefinition(for: model.settings.language), isCorrect: false)
-        }
-        let options = [AnswerOption(text: correctText, definition: word.localizedDefinition(for: model.settings.language), isCorrect: true)]
-            + Array(distractors.prefix(max(0, model.settings.answerOptionCount - 1)))
-        guard !options.isEmpty else { return [] }
-        return options.shuffled()
+        let contextualReading = word.cardType == .kanji &&
+            (direction == .kanjiToHiragana || direction == .readingToKanji)
+        let hasExample = contextualReading && studyKanjiExample(for: word) != nil
+        return AnswerOptionGenerator().contextualOptions(
+            for: word,
+            candidates: candidates,
+            requestedCount: model.settings.answerOptionCount,
+            language: model.contentLanguage,
+            cue: { prompt(for: $0) },
+            response: { answer(for: $0) },
+            accepts: { candidate in
+                !contextualReading || (studyKanjiExample(for: candidate) != nil) == hasExample
+            }
+        )
     }
 }
 
@@ -3309,7 +3365,7 @@ private struct KanjiSessionDetailView: View {
                     Label(readingSummary, systemImage: "textformat")
                 }
                 Label(String(format: L10n.text("kanji.strokes_format"), detail.strokeCount.map(String.init) ?? L10n.text("filter.none")), systemImage: "pencil.line")
-                Label(String(format: L10n.text("kanji.radical_format"), detail.radicalLabel(for: model.settings.language)), systemImage: "square.grid.2x2")
+                Label(String(format: L10n.text("kanji.radical_format"), detail.radicalLabel(for: model.contentLanguage)), systemImage: "square.grid.2x2")
             }
             .font(.caption)
             .foregroundStyle(.secondary)
@@ -3319,7 +3375,7 @@ private struct KanjiSessionDetailView: View {
                     Text(L10n.text("kanji.examples"))
                         .font(.headline)
                     ForEach(detail.examples.prefix(3)) { example in
-                        Text("\(example.word)（\(example.reading)） — \(example.localizedMeaning(for: model.settings.language))")
+                        Text("\(example.word)（\(example.reading)） — \(example.localizedMeaning(for: model.contentLanguage))")
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -3330,6 +3386,7 @@ private struct KanjiSessionDetailView: View {
 
 struct VocabularyView: View {
     static let vocabularyCardTypes: Set<CardType> = [.vocabulary, .grammar, .phrase, .sentence]
+    var finishStarter: (() -> Void)? = nil
 
     enum Tab: String, CaseIterable, Identifiable {
         case study
@@ -3360,15 +3417,17 @@ struct VocabularyView: View {
             .frame(maxWidth: 520)
             .padding(.top, 20)
             .padding(.horizontal, 28)
+            .disabled(finishStarter != nil)
 
             switch tab {
             case .study:
                 StudyView(
                     titleKey: "section.vocabulary",
                     readyIcon: "rectangle.stack",
-                    cardTypes: Self.vocabularyCardTypes,
+                    cardTypes: finishStarter == nil ? Self.vocabularyCardTypes : [.vocabulary],
                     allowedDirections: CardDirection.allCases,
-                    initialDirection: .kanjiToRU
+                    initialDirection: .kanjiToRU,
+                    finishStarter: finishStarter
                 )
             case .dictionary:
                 DictionaryView(cardTypes: Self.vocabularyCardTypes)
@@ -3501,8 +3560,8 @@ struct KanjiReferenceView: View {
                                 .font(.title3.weight(.semibold))
                         }
                         TableColumn(L10n.text("field.level")) { detail in Text(detail.level.rawValue) }
-                        TableColumn(L10n.text("kanji.meaning")) { detail in Text(detail.localizedMeaning(for: model.settings.language)).lineLimit(1) }
-                        TableColumn(L10n.text("kanji.readings")) { detail in Text(detail.readings.prefix(3).joined(separator: ", ")).lineLimit(1) }
+                        TableColumn(L10n.text("kanji.meaning")) { detail in Text(detail.localizedMeaning(for: model.contentLanguage)).lineLimit(1) }
+                        TableColumn(L10n.text("kanji.example_readings")) { detail in Text(detail.readings.prefix(3).joined(separator: ", ")).lineLimit(1) }
                     }
                     .frame(minWidth: 560)
 
@@ -3549,7 +3608,7 @@ struct KanjiReferenceView: View {
                                 .font(.title2.weight(.semibold))
                                 .frame(width: 42, alignment: .leading)
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(detail.localizedMeaning(for: model.settings.language))
+                                Text(detail.localizedMeaning(for: model.contentLanguage))
                                     .font(.body)
                                     .foregroundStyle(.primary)
                                     .lineLimit(2)
@@ -3619,7 +3678,7 @@ struct KanjiDetailPanel: View {
                         .foregroundStyle(.secondary)
                 }
 
-                detailSection(L10n.text("kanji.meaning"), detail.localizedMeaning(for: model.settings.language))
+                detailSection(L10n.text("kanji.meaning"), detail.localizedMeaning(for: model.contentLanguage))
                 if !detail.onyomi.isEmpty {
                     detailSection(L10n.text("kanji.onyomi"), detail.onyomi.joined(separator: ", "))
                 }
@@ -3635,9 +3694,11 @@ struct KanjiDetailPanel: View {
 
                 Grid(alignment: .leading, horizontalSpacing: 16, verticalSpacing: 8) {
                     GridRow { Text(L10n.text("kanji.strokes")); Text(optionalNumber(detail.strokeCount)) }
-                    GridRow { Text(L10n.text("kanji.radical")); Text(detail.radicalLabel(for: model.settings.language)) }
+                    GridRow { Text(L10n.text("kanji.radical")); Text(detail.radicalLabel(for: model.contentLanguage)) }
                     GridRow { Text(L10n.text("kanji.frequency")); Text(optionalNumber(detail.frequency)) }
-                    GridRow { Text(L10n.text("kanji.used_in")); Text(optionalNumber(detail.usedIn)) }
+                    if let usedIn = detail.usedIn {
+                        GridRow { Text(L10n.text("kanji.used_in")); Text(String(usedIn)) }
+                    }
                 }
                 .foregroundStyle(.secondary)
 
@@ -3648,7 +3709,7 @@ struct KanjiDetailPanel: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text("\(example.word)  \(example.reading)")
                                 .font(.headline)
-                            Text(example.localizedMeaning(for: model.settings.language))
+                            Text(example.localizedMeaning(for: model.contentLanguage))
                                 .foregroundStyle(.secondary)
                         }
                         .padding(.vertical, 4)
@@ -3723,7 +3784,7 @@ struct KanjiStatisticsView: View {
                             Text(word.wordKanji)
                                 .font(.title3.weight(.semibold))
                                 .frame(width: 70, alignment: .leading)
-                            Text(word.localizedTranslation(for: model.settings.language))
+                            Text(word.localizedTranslation(for: model.contentLanguage))
                                 .lineLimit(1)
                             Spacer()
                             Text(String(format: L10n.text("stats.wrong_count_format"), word.wrongCount))
@@ -3951,7 +4012,7 @@ struct DictionaryView: View {
                     }
                 }
                 TableColumn(L10n.text("column.translation")) { word in
-                    Text(word.localizedTranslation(for: model.settings.language)).lineLimit(1)
+                    Text(word.localizedTranslation(for: model.contentLanguage)).lineLimit(1)
                 }
                 TableColumn(L10n.text("field.level")) { Text($0.level.rawValue) }
                 TableColumn(L10n.text("field.source")) { word in
@@ -4100,7 +4161,7 @@ struct DictionaryView: View {
                             DictionaryJapaneseCell(word: word)
                                 .frame(minWidth: 88, alignment: .leading)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(word.localizedTranslation(for: model.settings.language))
+                                Text(word.localizedTranslation(for: model.contentLanguage))
                                     .foregroundStyle(.primary)
                                     .lineLimit(2)
                                 Text("\(word.level.rawValue) · \(word.cardType.displayName) · \(word.status.displayName)")
@@ -4340,7 +4401,7 @@ struct GrammarView: View {
                                         Button {
                                             openSuggestedPoint(point)
                                         } label: {
-                                            Text("\(point.level.rawValue) · \(point.localizedTitle(for: model.settings.language))")
+                                            Text("\(point.level.rawValue) · \(point.localizedTitle(for: model.contentLanguage))")
                                         }
                                         .buttonStyle(.plain)
                                         .foregroundStyle(.tint)
@@ -4440,7 +4501,7 @@ struct GrammarView: View {
                         .width(54)
                         TableColumn(L10n.text("grammar.title")) { point in
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(point.localizedTitle(for: model.settings.language))
+                                Text(point.localizedTitle(for: model.contentLanguage))
                                     .lineLimit(2)
                             }
                         }
@@ -4516,7 +4577,7 @@ struct GrammarView: View {
                         } label: {
                             HStack(alignment: .top, spacing: 12) {
                                 VStack(alignment: .leading, spacing: 4) {
-                                    Text(point.localizedTitle(for: model.settings.language))
+                                    Text(point.localizedTitle(for: model.contentLanguage))
                                         .foregroundStyle(.primary)
                                         .lineLimit(2)
                                     Text(point.level.rawValue)
@@ -4589,7 +4650,7 @@ private struct GrammarDetailView: View {
                     .buttonStyle(.plain)
                     .accessibilityLabel(L10n.text(isFavorite ? "grammar.unfavorite" : "grammar.favorite"))
 
-                    Text(point.localizedTitle(for: model.settings.language))
+                    Text(point.localizedTitle(for: model.contentLanguage))
                         .font(.title2.bold())
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
@@ -4601,7 +4662,7 @@ private struct GrammarDetailView: View {
                 }
 
                 grammarSection(L10n.text("grammar.explanation")) {
-                    Text(point.localizedExplanation(for: model.settings.language))
+                    Text(point.localizedExplanation(for: model.contentLanguage))
                         .textSelection(.enabled)
                 }
 
@@ -4612,7 +4673,7 @@ private struct GrammarDetailView: View {
                     }
                 }
 
-                if !point.exampleJP.isEmpty || !point.localizedExampleTranslation(for: model.settings.language).isEmpty {
+                if !point.exampleJP.isEmpty || !point.localizedExampleTranslation(for: model.contentLanguage).isEmpty {
                     grammarSection(L10n.text("grammar.examples")) {
                         VStack(alignment: .leading, spacing: 8) {
                             if !point.exampleJP.isEmpty {
@@ -4620,7 +4681,7 @@ private struct GrammarDetailView: View {
                                     .font(.title3)
                                     .textSelection(.enabled)
                             }
-                            let exampleTranslation = point.localizedExampleTranslation(for: model.settings.language)
+                            let exampleTranslation = point.localizedExampleTranslation(for: model.contentLanguage)
                             if !exampleTranslation.isEmpty {
                                 Text(exampleTranslation)
                                     .foregroundStyle(.secondary)
@@ -5198,7 +5259,7 @@ private struct ReferenceView: View {
 
     private func loadReferenceResource(force: Bool = false) {
         guard force || payload == nil else { return }
-        let resourceName = Self.referenceResourceName(for: model.settings.language)
+        let resourceName = Self.referenceResourceName(for: model.contentLanguage)
         guard let url = Self.referenceResourceURL(named: resourceName) else {
             payload = nil
             resourceError = L10n.format("reference.resource_missing_format", resourceName)
@@ -5474,7 +5535,7 @@ struct StatisticsView: View {
                     } label: {
                     HStack {
                         Text(word.wordKanji).frame(width: 100, alignment: .leading)
-                        Text(word.localizedTranslation(for: model.settings.language))
+                        Text(word.localizedTranslation(for: model.contentLanguage))
                         Spacer()
                         Text(String(format: L10n.text("stats.wrong_count_format"), word.wrongCount))
                             .foregroundStyle(.secondary)
@@ -6236,9 +6297,6 @@ private extension AppTheme {
 private extension AppSettings {
     var normalizedForUserInterface: AppSettings {
         var normalized = self
-        if normalized.language == .system {
-            normalized.language = .ru
-        }
         if normalized.theme == .system {
             normalized.theme = .dark
         }
@@ -6248,18 +6306,11 @@ private extension AppSettings {
 
 private extension AppLanguage {
     static var userSelectableCases: [AppLanguage] {
-        [.ru, .en]
+        [.system, .ru, .en]
     }
 
     var locale: Locale {
-        switch self {
-        case .system:
-            Locale.current
-        case .ru:
-            Locale(identifier: "ru")
-        case .en:
-            Locale(identifier: "en")
-        }
+        Locale(identifier: resolved().rawValue)
     }
 
     var displayName: String {
@@ -6532,224 +6583,61 @@ extension WordDraft {
 
 struct OnboardingView: View {
     @EnvironmentObject private var model: AppModel
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @State private var language: AppLanguage = .system
     @State private var level: JLPTLevel = .n5
-    @State private var step: OnboardingStep = .language
+    let startStudy: () -> Void
 
     private var activeLevelsPreview: String {
-        JLPTLevel.allCases
-            .filter { $0.rank >= level.rank }
-            .map(\.rawValue)
-            .reversed()
-            .joined(separator: " + ")
+        JLPTLevel.allCases.filter { $0.rank >= level.rank }
+            .map(\.rawValue).reversed().joined(separator: " + ")
     }
 
     var body: some View {
-        #if os(iOS)
-        if horizontalSizeClass == .compact {
-            compactBody
-        } else {
-            iPadBody
-        }
-        #else
-        regularBody
-        #endif
-    }
-
-    private var regularBody: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            Text("KotobaCore")
-                .font(.largeTitle.bold())
-            Text(L10n.text("onboarding.description"))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Label(L10n.text("onboarding.builtin_sets_note"), systemImage: "shippingbox")
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Picker(L10n.text("onboarding.language"), selection: Binding(
-                get: { model.settings.language },
-                set: { language in
-                    model.settings.language = language
-                    model.saveSettings()
-                }
-            )) {
-                ForEach(AppLanguage.userSelectableCases, id: \.self) { language in
-                    Text(language.displayName).tag(language)
-                }
-            }
-            .pickerStyle(.segmented)
-            Picker(L10n.text("onboarding.jlpt_level"), selection: $level) {
-                ForEach(JLPTLevel.allCases, id: \.self) { level in
-                    Text(level.rawValue).tag(level)
-                }
-            }
-            .pickerStyle(.segmented)
-            Text(String(format: L10n.text("onboarding.selected_sets_format"), activeLevelsPreview))
-                .font(.callout)
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Button(L10n.text("action.continue")) {
-                model.completeOnboarding(level: level)
-            }
-            .keyboardShortcut(.return, modifiers: [])
-        }
-        .padding(40)
-        .frame(maxWidth: 640, alignment: .leading)
-    }
-
-    #if os(iOS)
-    private var iPadBody: some View {
-        ZStack {
-            VStack(alignment: .leading, spacing: 22) {
-                Text("KotobaCore")
-                    .font(.largeTitle.bold())
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                Text("KotobaCore").font(.largeTitle.bold())
                 Text(L10n.text("onboarding.description"))
-                    .font(.title3)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Label(L10n.text("onboarding.builtin_sets_note"), systemImage: "shippingbox")
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                VStack(spacing: 14) {
-                    Picker(L10n.text("onboarding.language"), selection: Binding(
-                        get: { model.settings.language },
-                        set: { language in
-                            model.settings.language = language
-                            model.saveSettings()
-                        }
-                    )) {
-                        ForEach(AppLanguage.userSelectableCases, id: \.self) { language in
-                            Text(language.displayName).tag(language)
-                        }
+                Picker(L10n.text("onboarding.language"), selection: Binding(
+                    get: { language },
+                    set: { selection in
+                        L10n.setLanguage(selection)
+                        language = selection
                     }
-                    .pickerStyle(.segmented)
-
-                    Picker(L10n.text("onboarding.jlpt_level"), selection: $level) {
-                        ForEach(JLPTLevel.allCases, id: \.self) { level in
-                            Text(level.rawValue).tag(level)
-                        }
+                )) {
+                    ForEach(AppLanguage.userSelectableCases, id: \.self) { option in
+                        Text(option.displayName).tag(option)
                     }
-                    .pickerStyle(.segmented)
                 }
-                Text(String(format: L10n.text("onboarding.selected_sets_format"), activeLevelsPreview))
+                .pickerStyle(.segmented)
+                Picker(L10n.text("onboarding.jlpt_level"), selection: $level) {
+                    ForEach(JLPTLevel.allCases, id: \.self) { option in
+                        Text(option.rawValue).tag(option)
+                    }
+                }
+                .pickerStyle(.segmented)
+                Text(L10n.text("onboarding.level_hint"))
+                Label(L10n.text("onboarding.builtin_sets_note"), systemImage: "shippingbox")
+                Text(L10n.format("onboarding.selected_sets_format", activeLevelsPreview))
                     .font(.callout)
                     .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                Button {
-                    model.completeOnboarding(level: level)
-                } label: {
-                    HStack {
-                        Spacer()
-                        Text(L10n.text("action.continue"))
-                            .font(.headline)
-                        Spacer()
-                    }
-                    .frame(minHeight: 52)
-                    .background(Color.accentColor, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                    .foregroundStyle(.white)
+                Button(L10n.text("onboarding.start_ten")) {
+                    if model.completeOnboarding(level: level, language: language) { startStudy() }
                 }
-                .buttonStyle(.plain)
-                .controlSize(.large)
-            }
-            .padding(36)
-            .frame(maxWidth: 760, alignment: .leading)
-            .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 20, style: .continuous)
-                    .stroke(Color.secondary.opacity(0.18), lineWidth: 1)
-            )
-            .shadow(color: .black.opacity(0.18), radius: 18, y: 8)
-        }
-        .padding(32)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
-    }
-
-    private var compactBody: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("KotobaCore")
-                .font(.largeTitle.bold())
-            VStack(alignment: .leading, spacing: 18) {
-                switch step {
-                case .language:
-                    Text(L10n.text("onboarding.language"))
-                        .font(.title2.bold())
-                    Picker(L10n.text("onboarding.language"), selection: Binding(
-                        get: { model.settings.language },
-                        set: { language in
-                            model.settings.language = language
-                            model.saveSettings()
-                        }
-                    )) {
-                        ForEach(AppLanguage.userSelectableCases, id: \.self) { language in
-                            Text(language.displayName).tag(language)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    Button(L10n.text("action.continue")) {
-                        step = .level
-                    }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                case .level:
-                    Text(L10n.text("onboarding.jlpt_level"))
-                        .font(.title2.bold())
-                    Text(L10n.text("onboarding.description"))
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Picker(L10n.text("onboarding.jlpt_level"), selection: $level) {
-                        ForEach(JLPTLevel.allCases, id: \.self) { level in
-                            Text(level.rawValue).tag(level)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                    Text(String(format: L10n.text("onboarding.selected_sets_format"), activeLevelsPreview))
-                        .font(.callout)
-                        .foregroundStyle(.secondary)
-                    HStack {
-                        Button(L10n.text("action.back")) {
-                            step = .language
-                        }
-                        Spacer()
-                        Button(L10n.text("action.continue")) {
-                            step = .ready
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
-                case .ready:
-                    Label(L10n.text("onboarding.builtin_sets_note"), systemImage: "shippingbox")
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text(String(format: L10n.text("onboarding.selected_sets_format"), activeLevelsPreview))
-                        .font(.headline)
-                    HStack {
-                        Button(L10n.text("action.back")) {
-                            step = .level
-                        }
-                        Spacer()
-                        Button(L10n.text("action.continue")) {
-                            model.completeOnboarding(level: level)
-                        }
-                        .buttonStyle(.borderedProminent)
-                    }
+                .buttonStyle(.borderedProminent)
+                .keyboardShortcut(.defaultAction)
+                Button(L10n.text("onboarding.open_app")) {
+                    _ = model.completeOnboarding(level: level, language: language)
                 }
             }
-            .padding(18)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.background.secondary, in: RoundedRectangle(cornerRadius: 18))
-            Spacer(minLength: 0)
+            .padding(28)
+            .frame(maxWidth: 640, alignment: .leading)
+            .frame(maxWidth: .infinity)
         }
-        .padding(.horizontal, 28)
-        .padding(.top, 64)
-        .padding(.bottom, 28)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .onAppear {
+            L10n.setLanguage(model.settings.language)
+            language = model.settings.language
+        }
     }
-    #endif
-}
-
-private enum OnboardingStep {
-    case language
-    case level
-    case ready
 }
 
 struct CSVReportBox: Identifiable, Equatable {

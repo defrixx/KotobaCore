@@ -117,9 +117,11 @@ public final class BackupService {
     public static let currentBackupFormatVersion = 1
 
     private let fileManager: FileManager
+    private let stagingRoot: URL
 
-    public init(fileManager: FileManager = .default) {
+    public init(fileManager: FileManager = .default, stagingRoot: URL? = nil) {
         self.fileManager = fileManager
+        self.stagingRoot = stagingRoot ?? fileManager.temporaryDirectory
     }
 
     public func createBackup(
@@ -136,7 +138,7 @@ public final class BackupService {
 
         try fileManager.createDirectory(at: destinationDirectory, withIntermediateDirectories: true)
         let stamp = backupStamp(from: now)
-        let stagingDirectory = fileManager.temporaryDirectory
+        let stagingDirectory = stagingRoot
             .appendingPathComponent("KotobaCoreBackup-\(UUID().uuidString)", isDirectory: true)
         let payloadDirectory = stagingDirectory.appendingPathComponent("KotobaCoreBackup", isDirectory: true)
         let databaseURL = payloadDirectory.appendingPathComponent("database.sqlite")
@@ -190,7 +192,7 @@ public final class BackupService {
     }
 
     public func readMetadata(fromArchive archiveURL: URL) throws -> BackupMetadata {
-        let stagingDirectory = fileManager.temporaryDirectory
+        let stagingDirectory = stagingRoot
             .appendingPathComponent("KotobaCoreBackupRead-\(UUID().uuidString)", isDirectory: true)
         defer { try? fileManager.removeItem(at: stagingDirectory) }
         try fileManager.createDirectory(at: stagingDirectory, withIntermediateDirectories: true)
@@ -223,7 +225,7 @@ public final class BackupService {
         archiveURL: URL,
         currentSchemaVersion: Int
     ) throws -> BackupInspectionReport {
-        let stagingDirectory = fileManager.temporaryDirectory
+        let stagingDirectory = stagingRoot
             .appendingPathComponent("KotobaCoreBackupValidate-\(UUID().uuidString)", isDirectory: true)
         defer { try? fileManager.removeItem(at: stagingDirectory) }
         try fileManager.createDirectory(at: stagingDirectory, withIntermediateDirectories: true)
@@ -280,7 +282,7 @@ public final class BackupService {
             now: now
         )
 
-        let stagingDirectory = fileManager.temporaryDirectory
+        let stagingDirectory = stagingRoot
             .appendingPathComponent("KotobaCoreRestore-\(UUID().uuidString)", isDirectory: true)
         defer { try? fileManager.removeItem(at: stagingDirectory) }
         try fileManager.createDirectory(at: stagingDirectory, withIntermediateDirectories: true)

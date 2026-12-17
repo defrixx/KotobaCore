@@ -212,7 +212,8 @@
 "settings.reports" = "Отчеты";
 "settings.show_definition_after_answer" = "Показывать определение после ответа";
 "settings.show_example_after_answer" = "Показывать пример после ответа";
-"settings.show_furigana" = "Показывать фуригану";
+"settings.show_furigana" = "Подсказывать чтение при наведении";
+"study.read_whole_word" = "Прочитай слово целиком";
 "settings.storage" = "Хранилище";
 "settings.theme" = "Тема";
 "status.abandoned" = "прервана";
@@ -358,7 +359,7 @@
 "editor.usage_note_ru" = "Заметка по использованию RU";
 "editor.word_kanji" = "Слово / кандзи";
 "onboarding.description" = "Выбери текущий уровень JLPT. KotobaCore активирует этот уровень и все более простые уровни.";
-"onboarding.builtin_sets_note" = "Стартовый набор уже включен: 5575 реальных слов JLPT N5-N1, включая PDF-вокабуляры из Загрузок и твой вокабуляр из Яндекс Диска. После продолжения можно сразу учиться или добавлять свои слова.";
+"onboarding.builtin_sets_note" = "Стартовый набор слов и кандзи N5–N1 уже включён. Можно начать занятия или добавить свои слова.";
 "onboarding.language" = "Язык";
 "onboarding.jlpt_level" = "Уровень JLPT";
 "onboarding.selected_sets_format" = "Будут активны наборы: %@.";
@@ -397,3 +398,11 @@
 "settings.document_notices" = "Уведомления";
 "settings.document_unavailable" = "Не удалось открыть документ из комплекта приложения.";
 "settings.document_loading" = "Открываем документ…";
+
+"study.same_missing_kanji" = "Во всех □ пропущен один и тот же кандзи";
+
+"onboarding.level_hint" = "Если начинаете с нуля, выберите N5. Более высокий уровень также включает все предыдущие.";
+"onboarding.start_ten" = "Начать с 10 новых слов";
+"onboarding.open_app" = "Открыть приложение";
+"study.new_today_format" = "Новых сегодня: %d";
+"study.review_today_format" = "К повторению сегодня: %d";

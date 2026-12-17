@@ -1,5 +1,5 @@
 {
-  "version": "2026.11-openjlpt-kanji-0d1d341",
+  "version": "2026.11-openjlpt-kanji-0d1d341+en-review-20261217",
   "generatedAt": "2026-11-27T00:00:00.000Z",
   "details": [
     {
@@ -52,7 +52,7 @@
       "kanji": "一",
       "level": "N5",
       "meaning_ru": "один",
-      "meaning_en": "one; one radical (no.1)",
+      "meaning_en": "one",
       "raw_meaning_en": "one; one radical (no.1)",
       "readings": [
         "ひとつ"
@@ -288,7 +288,7 @@
       "kanji": "二",
       "level": "N5",
       "meaning_ru": "два",
-      "meaning_en": "two; two radical (no. 7)",
+      "meaning_en": "two",
       "raw_meaning_en": "two; two radical (no. 7)",
       "readings": [
         "ふたつ"
@@ -603,7 +603,7 @@
       "kanji": "見",
       "level": "N5",
       "meaning_ru": "видеть; смотреть; мнение",
-      "meaning_en": "see; hopes; chances; idea; opinion; look at; visible",
+      "meaning_en": "see; look at; view; opinion; appear or be visible",
       "raw_meaning_en": "see; hopes; chances; idea; opinion; look at; visible",
       "readings": [
         "みる"
@@ -625,7 +625,7 @@
           "word": "見る",
           "reading": "みる",
           "meaning_ru": "смотреть",
-          "meaning_en": "look"
+          "meaning_en": "see; look at; watch"
         }
       ]
     },
@@ -1397,7 +1397,7 @@
       "kanji": "八",
       "level": "N5",
       "meaning_ru": "восемь",
-      "meaning_en": "eight; eight radical (no. 12)",
+      "meaning_en": "eight",
       "raw_meaning_en": "eight; eight radical (no. 12)",
       "readings": [
         "やっつ"
@@ -1966,7 +1966,7 @@
       "kanji": "川",
       "level": "N5",
       "meaning_ru": "река",
-      "meaning_en": "stream; river; river or three-stroke river radical (no. 47)",
+      "meaning_en": "river; stream",
       "raw_meaning_en": "stream; river; river or three-stroke river radical (no. 47)",
       "readings": [
         "かわ"
@@ -2071,7 +2071,7 @@
       "kanji": "半",
       "level": "N5",
       "meaning_ru": "половина; полу-",
-      "meaning_en": "half; middle; odd number; semi-; part-",
+      "meaning_en": "half; halfway; semi-",
       "raw_meaning_en": "half; middle; odd number; semi-; part-",
       "readings": [
         "はんぶん"
@@ -2197,7 +2197,7 @@
       "kanji": "無",
       "level": "N5",
       "meaning_ru": "отсутствие; нет; без-",
-      "meaning_en": "nothingness; none; ain't; nothing; nil; not",
+      "meaning_en": "nothing; absence; none; without; not",
       "raw_meaning_en": "nothingness; none; ain't; nothing; nil; not",
       "readings": [
         "ない"
@@ -3782,7 +3782,7 @@
       "kanji": "京",
       "level": "N4",
       "meaning_ru": "столица",
-      "meaning_en": "capital; 10**16",
+      "meaning_en": "capital city; ten quadrillion (10¹⁶)",
       "raw_meaning_en": "capital; 10**16",
       "readings": [
         "とうきょう"
@@ -4581,7 +4581,7 @@
       "kanji": "正",
       "level": "N4",
       "meaning_ru": "правильный; справедливый",
-      "meaning_en": "correct; justice; righteous; 10**40",
+      "meaning_en": "correct; proper; just; a traditional number unit (10⁴⁰)",
       "raw_meaning_en": "correct; justice; righteous; 10**40",
       "readings": [
         "ただしい"
@@ -4658,7 +4658,7 @@
       "kanji": "院",
       "level": "N4",
       "meaning_ru": "учреждение; институт; храм",
-      "meaning_en": "Inst.; institution; temple; mansion; school",
+      "meaning_en": "institution; academy; hospital or clinic suffix; temple",
       "raw_meaning_en": "Inst.; institution; temple; mansion; school",
       "readings": [
         "びょういん"
@@ -4685,7 +4685,7 @@
       "kanji": "心",
       "level": "N4",
       "meaning_ru": "сердце; душа; разум",
-      "meaning_en": "heart; mind; spirit; heart radical (no. 61)",
+      "meaning_en": "heart; mind; spirit",
       "raw_meaning_en": "heart; mind; spirit; heart radical (no. 61)",
       "readings": [
         "こころ"
@@ -4886,7 +4886,7 @@
       "kanji": "近",
       "level": "N4",
       "meaning_ru": "близкий; рядом",
-      "meaning_en": "near; early; akin; tantamount",
+      "meaning_en": "near; close; recent; similar",
       "raw_meaning_en": "near; early; akin; tantamount",
       "readings": [
         "ちかい"
@@ -5104,7 +5104,7 @@
       "kanji": "道",
       "level": "N4",
       "meaning_ru": "дорога; путь; учение",
-      "meaning_en": "road-way; street; district; journey; course; moral; teachings",
+      "meaning_en": "road; path; way; course; discipline or teachings",
       "raw_meaning_en": "road-way; street; district; journey; course; moral; teachings",
       "readings": [
         "みち"
@@ -5857,7 +5857,7 @@
       "kanji": "工",
       "level": "N4",
       "meaning_ru": "ремесло; работа; строительство",
-      "meaning_en": "craft; construction; katakana e radical (no. 48)",
+      "meaning_en": "craft; engineering; construction",
       "raw_meaning_en": "craft; construction; katakana e radical (no. 48)",
       "readings": [
         "こうじょう"
@@ -6414,7 +6414,7 @@
       "kanji": "質",
       "level": "N4",
       "meaning_ru": "качество; вещество; характер",
-      "meaning_en": "substance; quality; matter; temperament",
+      "meaning_en": "quality; nature; substance; question; pledge or security",
       "raw_meaning_en": "substance; quality; matter; temperament",
       "readings": [
         "しつもん"
@@ -7073,7 +7073,7 @@
       "kanji": "帰",
       "level": "N4",
       "meaning_ru": "возвращаться; возвращение",
-      "meaning_en": "homecoming; arrive at; lead to; result in",
+      "meaning_en": "return; go home; lead or come down to",
       "raw_meaning_en": "homecoming; arrive at; lead to; result in",
       "readings": [
         "かえる"
@@ -7593,7 +7593,7 @@
       "kanji": "館",
       "level": "N4",
       "meaning_ru": "большое здание; учреждение",
-      "meaning_en": "building; mansion; large building; palace",
+      "meaning_en": "hall; public building; mansion; lodging",
       "raw_meaning_en": "building; mansion; large building; palace",
       "readings": [
         "としょかん"
@@ -8601,7 +8601,7 @@
           "word": "寝坊",
           "reading": "ねぼう",
           "meaning_ru": "поздний подъём; проспать",
-          "meaning_en": "oversleeping; sleep in"
+          "meaning_en": "oversleeping; getting up late"
         }
       ]
     },
@@ -8610,7 +8610,7 @@
       "kanji": "凄",
       "level": "N4",
       "meaning_ru": "жуткий; поразительный",
-      "meaning_en": "uncanny; weird; threatening; horrible",
+      "meaning_en": "dreadful; intense; extraordinary; amazing",
       "raw_meaning_en": "uncanny; weird; threatening; horrible",
       "readings": [
         "すごい"
@@ -9167,7 +9167,7 @@
           "word": "米",
           "reading": "こめ",
           "meaning_ru": "рисовое зерно",
-          "meaning_en": "rice grain"
+          "meaning_en": "rice (uncooked)"
         }
       ]
     },
@@ -9311,7 +9311,7 @@
       "kanji": "表",
       "level": "N3",
       "meaning_ru": "поверхность; таблица; выражать",
-      "meaning_en": "surface; table; chart; diagram",
+      "meaning_en": "surface; front; table or chart; express; show",
       "raw_meaning_en": "surface; table; chart; diagram",
       "readings": [
         "あらわす"
@@ -9379,7 +9379,7 @@
       "kanji": "経",
       "level": "N3",
       "meaning_ru": "проходить; течение; сутра",
-      "meaning_en": "sutra; longitude; pass thru; expire; warp",
+      "meaning_en": "pass through; go through or experience; elapse; longitude; sutra; warp threads",
       "raw_meaning_en": "sutra; longitude; pass thru; expire; warp",
       "readings": [
         "けいけん"
@@ -9553,7 +9553,7 @@
       "kanji": "当",
       "level": "N3",
       "meaning_ru": "попадать; соответствовать; быть уместным",
-      "meaning_en": "hit; right; appropriate; himself",
+      "meaning_en": "hit; be right or applicable; this or the present; be in charge of",
       "raw_meaning_en": "hit; right; appropriate; himself",
       "readings": [
         "たんとう"
@@ -10317,7 +10317,7 @@
       "kanji": "記",
       "level": "N3",
       "meaning_ru": "записывать; запись",
-      "meaning_en": "scribe; account; narrative",
+      "meaning_en": "record; write down; account; narrative",
       "raw_meaning_en": "scribe; account; narrative",
       "readings": [
         "にっき"
@@ -10941,7 +10941,7 @@
       "kanji": "際",
       "level": "N3",
       "meaning_ru": "случай; край; момент",
-      "meaning_en": "occasion; side; edge; verge; dangerous; adventurous; indecent; time; when",
+      "meaning_en": "occasion; at the time of; edge; boundary",
       "raw_meaning_en": "occasion; side; edge; verge; dangerous; adventurous; indecent; time; when",
       "readings": [
         "こくさい"
@@ -11177,7 +11177,7 @@
       "kanji": "参",
       "level": "N3",
       "meaning_ru": "посещать; прибывать; участвовать",
-      "meaning_en": "nonplussed; three (in documents); going; coming; visiting; visit; be defeated; die; be madly in love; participate; take part in",
+      "meaning_en": "participate; visit; go or come (humble); surrender or be at a loss; formal numeral three",
       "raw_meaning_en": "nonplussed; three (in documents); going; coming; visiting; visit; be defeated; die; be madly in love; participate; take part in",
       "readings": [
         "さんか"
@@ -12356,7 +12356,7 @@
       "kanji": "流",
       "level": "N3",
       "meaning_ru": "течь; течение; стиль",
-      "meaning_en": "current; a sink; flow; forfeit",
+      "meaning_en": "flow; stream or current; style or school; shed or let flow",
       "raw_meaning_en": "current; a sink; flow; forfeit",
       "readings": [
         "ながれる"
@@ -12489,7 +12489,7 @@
       "kanji": "局",
       "level": "N3",
       "meaning_ru": "бюро; управление; отдел",
-      "meaning_en": "bureau; board; office; affair; conclusion; court lady; lady-in-waiting; her apartment",
+      "meaning_en": "office; bureau; station; phase or situation; end or outcome",
       "raw_meaning_en": "bureau; board; office; affair; conclusion; court lady; lady-in-waiting; her apartment",
       "readings": [
         "ゆうびんきょく"
@@ -12874,7 +12874,7 @@
       "kanji": "身",
       "level": "N3",
       "meaning_ru": "тело; сам; положение",
-      "meaning_en": "somebody; person; one's station in life",
+      "meaning_en": "body; oneself; person; position or circumstances",
       "raw_meaning_en": "somebody; person; one's station in life",
       "readings": [
         "しんちょう"
@@ -12978,7 +12978,7 @@
       "kanji": "由",
       "level": "N3",
       "meaning_ru": "причина; происхождение",
-      "meaning_en": "wherefore; a reason",
+      "meaning_en": "reason; origin; cause",
       "raw_meaning_en": "wherefore; a reason",
       "readings": [
         "りゆう"
@@ -13575,7 +13575,7 @@
       "kanji": "警",
       "level": "N3",
       "meaning_ru": "предупреждать; бдительность",
-      "meaning_en": "admonish; commandment",
+      "meaning_en": "warn; caution; guard; police-related",
       "raw_meaning_en": "admonish; commandment",
       "readings": [
         "けいさつ"
@@ -13950,7 +13950,7 @@
       "kanji": "然",
       "level": "N3",
       "meaning_ru": "так; естественный; в таком случае",
-      "meaning_en": "sort of thing; so; if so; in that case; well",
+      "meaning_en": "so; in such a way; -like or in a specified state",
       "raw_meaning_en": "sort of thing; so; if so; in that case; well",
       "readings": [
         "しぜん"
@@ -14145,7 +14145,7 @@
       "kanji": "働",
       "level": "N3",
       "meaning_ru": "работать; действовать",
-      "meaning_en": "work; (kokuji)",
+      "meaning_en": "work; labor; function",
       "raw_meaning_en": "work; (kokuji)",
       "readings": [
         "はたらく"
@@ -14299,7 +14299,7 @@
           "word": "好き",
           "reading": "すき",
           "meaning_ru": "любимый; нравящийся",
-          "meaning_en": "liked; favorite"
+          "meaning_en": "like; be fond of"
         }
       ]
     },
@@ -14996,7 +14996,7 @@
       "kanji": "様",
       "level": "N3",
       "meaning_ru": "вид; образ; вежливый суффикс обращения",
-      "meaning_en": "Esq.; way; manner; situation; polite suffix",
+      "meaning_en": "manner; appearance or state; kind or type; honorific suffix -sama",
       "raw_meaning_en": "Esq.; way; manner; situation; polite suffix",
       "readings": [
         "さまざま"
@@ -15087,7 +15087,7 @@
       "kanji": "識",
       "level": "N3",
       "meaning_ru": "знать; распознавать; знание",
-      "meaning_en": "discriminating; know; write",
+      "meaning_en": "knowledge; awareness; recognize; distinguish",
       "raw_meaning_en": "discriminating; know; write",
       "readings": [
         "ちしき"
@@ -16070,7 +16070,7 @@
       "kanji": "除",
       "level": "N3",
       "meaning_ru": "удалять; исключать; кроме",
-      "meaning_en": "exclude; division (x/3); remove; abolish; cancel; except",
+      "meaning_en": "remove; exclude; except; abolish; divide (arithmetic)",
       "raw_meaning_en": "exclude; division (x/3); remove; abolish; cancel; except",
       "readings": [
         "そうじ"
@@ -16157,7 +16157,7 @@
           "word": "降る",
           "reading": "ふる",
           "meaning_ru": "идти; об осадках",
-          "meaning_en": "fall; precipitation"
+          "meaning_en": "fall (of rain or snow)"
         }
       ]
     },
@@ -16861,7 +16861,7 @@
       "kanji": "込",
       "level": "N3",
       "meaning_ru": "входить внутрь; быть переполненным",
-      "meaning_en": "crowded; mixture; in bulk; included; (kokuji)",
+      "meaning_en": "be crowded; go or put in; include",
       "raw_meaning_en": "crowded; mixture; in bulk; included; (kokuji)",
       "readings": [
         "こむ"
@@ -17019,7 +17019,7 @@
       "kanji": "返",
       "level": "N3",
       "meaning_ru": "возвращать; отвечать",
-      "meaning_en": "return; answer; fade; repay",
+      "meaning_en": "return; give back; reply; repay",
       "raw_meaning_en": "return; answer; fade; repay",
       "readings": [
         "かえす"
@@ -17466,7 +17466,7 @@
       "kanji": "留",
       "level": "N3",
       "meaning_ru": "останавливать; оставаться; удерживать",
-      "meaning_en": "detain; fasten; halt; stop",
+      "meaning_en": "stay; remain; keep; detain; fasten",
       "raw_meaning_en": "detain; fasten; halt; stop",
       "readings": [
         "りゅうがく"
@@ -18074,7 +18074,7 @@
       "kanji": "徒",
       "level": "N3",
       "meaning_ru": "пеший; ученик; напрасный",
-      "meaning_en": "on foot; junior; emptiness; vanity; futility; uselessness; ephemeral thing; gang; set; party; people",
+      "meaning_en": "on foot; follower or pupil; group of people; idle or in vain",
       "raw_meaning_en": "on foot; junior; emptiness; vanity; futility; uselessness; ephemeral thing; gang; set; party; people",
       "readings": [
         "せいと"
@@ -18297,7 +18297,7 @@
       "kanji": "欠",
       "level": "N3",
       "meaning_ru": "не хватать; недостаток",
-      "meaning_en": "lack; gap; fail; yawning radical (no. 76)",
+      "meaning_en": "lack; be missing; be absent; chip or notch",
       "raw_meaning_en": "lack; gap; fail; yawning radical (no. 76)",
       "readings": [
         "けっせき"
@@ -18453,7 +18453,7 @@
       "kanji": "犯",
       "level": "N3",
       "meaning_ru": "совершать преступление; нарушать",
-      "meaning_en": "crime; sin; offense",
+      "meaning_en": "commit an offense; violate; crime or offender",
       "raw_meaning_en": "crime; sin; offense",
       "readings": [
         "はんざい"
@@ -18734,7 +18734,7 @@
           "word": "欲しい",
           "reading": "ほしい",
           "meaning_ru": "желаемый; хотеть",
-          "meaning_en": "wanted; desired"
+          "meaning_en": "want; would like"
         }
       ]
     },
@@ -19155,7 +19155,7 @@
       "kanji": "緒",
       "level": "N3",
       "meaning_ru": "начало; нить; связь",
-      "meaning_en": "thong; beginning; inception; end; cord; strap; mental or emotional state",
+      "meaning_en": "cord; strap; beginning; thread or clue; connection",
       "raw_meaning_en": "thong; beginning; inception; end; cord; strap; mental or emotional state",
       "readings": [
         "いっしょ"
@@ -19383,7 +19383,7 @@
           "word": "晴れる",
           "reading": "はれる",
           "meaning_ru": "проясняться; о погоде",
-          "meaning_en": "clear up; of weather"
+          "meaning_en": "clear up (of the weather)"
         }
       ]
     },
@@ -19624,7 +19624,7 @@
       "kanji": "御",
       "level": "N3",
       "meaning_ru": "уважительная приставка; управление",
-      "meaning_en": "honorable; manipulate; govern",
+      "meaning_en": "honorific or polite prefix o-/go-; honorable; govern or control",
       "raw_meaning_en": "honorable; manipulate; govern",
       "readings": [
         "ごはん"
@@ -19649,7 +19649,7 @@
           "word": "御飯",
           "reading": "ごはん",
           "meaning_ru": "рис; еда",
-          "meaning_en": "rice; meal"
+          "meaning_en": "cooked rice; meal"
         }
       ]
     },
@@ -19874,7 +19874,7 @@
       "kanji": "畑",
       "level": "N3",
       "meaning_ru": "поле; огород",
-      "meaning_en": "farm; field; garden; one's specialty; (kokuji)",
+      "meaning_en": "cultivated field (not a rice paddy); garden plot; field of expertise",
       "raw_meaning_en": "farm; field; garden; one's specialty; (kokuji)",
       "readings": [
         "はたけ"
@@ -20268,7 +20268,7 @@
           "word": "鳴く",
           "reading": "なく",
           "meaning_ru": "издавать звук; о животных",
-          "meaning_en": "make a sound; of animals"
+          "meaning_en": "cry; call (of an animal)"
         }
       ]
     },
@@ -20544,7 +20544,7 @@
           "word": "寒い",
           "reading": "さむい",
           "meaning_ru": "холодный; о погоде",
-          "meaning_en": "cold; of weather"
+          "meaning_en": "cold (of weather)"
         }
       ]
     },
@@ -21002,7 +21002,7 @@
           "word": "頃",
           "reading": "ころ",
           "meaning_ru": "примерно; время",
-          "meaning_en": "about; time"
+          "meaning_en": "around (a time); period"
         }
       ]
     },
@@ -21353,7 +21353,7 @@
       "kanji": "協",
       "level": "N2",
       "meaning_ru": "сотрудничество; совместный",
-      "meaning_en": "co-; cooperation",
+      "meaning_en": "cooperate; work together",
       "raw_meaning_en": "co-; cooperation",
       "readings": [
         "きょうりょく"
@@ -21405,7 +21405,7 @@
           "word": "総合",
           "reading": "そうごう",
           "meaning_ru": "объединение; комплексный",
-          "meaning_en": "synthesis; comprehensive"
+          "meaning_en": "integration; synthesis"
         }
       ]
     },
@@ -21678,7 +21678,7 @@
           "word": "軍隊",
           "reading": "ぐんたい",
           "meaning_ru": "армия",
-          "meaning_en": "army"
+          "meaning_en": "armed forces; troops"
         }
       ]
     },
@@ -22551,7 +22551,7 @@
       "kanji": "準",
       "level": "N2",
       "meaning_ru": "соответствовать; стандарт; подготовка",
-      "meaning_en": "semi-; correspond to; proportionate to; conform; imitate",
+      "meaning_en": "standard; criterion; conform to; equivalent to; quasi-",
       "raw_meaning_en": "semi-; correspond to; proportionate to; conform; imitate",
       "readings": [
         "じゅんび"
@@ -22854,7 +22854,7 @@
           "word": "個人",
           "reading": "こじん",
           "meaning_ru": "отдельный человек; личный",
-          "meaning_en": "individual; personal"
+          "meaning_en": "individual; private person"
         }
       ]
     },
@@ -23666,7 +23666,7 @@
       "kanji": "岸",
       "level": "N2",
       "meaning_ru": "берег",
-      "meaning_en": "beach",
+      "meaning_en": "shore; bank; coast",
       "raw_meaning_en": "beach",
       "readings": [
         "かいがん"
@@ -26038,7 +26038,7 @@
       "kanji": "練",
       "level": "N2",
       "meaning_ru": "тренироваться; упражняться",
-      "meaning_en": "practice; gloss; train; drill; polish; refine",
+      "meaning_en": "practice; train; refine; knead; soften silk",
       "raw_meaning_en": "practice; gloss; train; drill; polish; refine",
       "readings": [
         "れんしゅう"
@@ -26570,7 +26570,7 @@
       "kanji": "貨",
       "level": "N2",
       "meaning_ru": "товар; груз; деньги",
-      "meaning_en": "freight; goods; property",
+      "meaning_en": "money; currency; goods; freight; property",
       "raw_meaning_en": "freight; goods; property",
       "readings": [
         "こうか"
@@ -27420,7 +27420,7 @@
       "kanji": "枚",
       "level": "N2",
       "meaning_ru": "счётный суффикс для плоских предметов",
-      "meaning_en": "sheet of...; counter for flat thin objects or sheets",
+      "meaning_en": "sheet; counter for thin, flat objects",
       "raw_meaning_en": "sheet of...; counter for flat thin objects or sheets",
       "readings": [
         "まいすう"
@@ -27441,7 +27441,7 @@
           "word": "枚数",
           "reading": "まいすう",
           "meaning_ru": "количество листов",
-          "meaning_en": "number of sheets"
+          "meaning_en": "number of sheets or other flat objects"
         }
       ]
     },
@@ -27857,7 +27857,7 @@
       "kanji": "駐",
       "level": "N2",
       "meaning_ru": "останавливаться; размещаться",
-      "meaning_en": "stop-over; reside in; resident",
+      "meaning_en": "stop; stay; be stationed",
       "raw_meaning_en": "stop-over; reside in; resident",
       "readings": [
         "ちゅうしゃ"
@@ -29402,7 +29402,7 @@
       "kanji": "兆",
       "level": "N2",
       "meaning_ru": "признак; предзнаменование; триллион",
-      "meaning_en": "portent; 10**12; trillion; sign; omen; symptoms",
+      "meaning_en": "trillion (10^12); sign; omen; symptom",
       "raw_meaning_en": "portent; 10**12; trillion; sign; omen; symptoms",
       "readings": [
         "きざし"
@@ -31249,7 +31249,7 @@
           "word": "拝見",
           "reading": "はいけん",
           "meaning_ru": "смотреть; скромная форма",
-          "meaning_en": "look; humble form"
+          "meaning_en": "seeing; looking at (humble)"
         }
       ]
     },
@@ -31682,7 +31682,7 @@
           "word": "召し上がる",
           "reading": "めしあがる",
           "meaning_ru": "есть; пить; уважительная форма",
-          "meaning_en": "eat; drink; honorific form"
+          "meaning_en": "eat; drink (honorific)"
         }
       ]
     },
@@ -33074,7 +33074,7 @@
       "kanji": "斬",
       "level": "N2",
       "meaning_ru": "рубить; убивать мечом",
-      "meaning_en": "beheading; kill; murder",
+      "meaning_en": "cut down with a blade; behead; kill with a blade",
       "raw_meaning_en": "beheading; kill; murder",
       "readings": [
         "きる"
@@ -33137,7 +33137,7 @@
       "kanji": "芯",
       "level": "N2",
       "meaning_ru": "сердцевина; фитиль",
-      "meaning_en": "wick",
+      "meaning_en": "core; wick; pencil lead",
       "raw_meaning_en": "wick",
       "readings": [
         "しん"
@@ -33184,7 +33184,7 @@
           "word": "伺う",
           "reading": "うかがう",
           "meaning_ru": "спрашивать; посещать; скромная форма",
-          "meaning_en": "ask; visit; humble form"
+          "meaning_en": "ask; visit (humble)"
         }
       ]
     },
@@ -33916,7 +33916,7 @@
       "kanji": "第",
       "level": "N1",
       "meaning_ru": "порядковый номер",
-      "meaning_en": "No.; residence",
+      "meaning_en": "ordinal prefix (first, second, etc.); order; residence (literary)",
       "raw_meaning_en": "No.; residence",
       "readings": [
         "しだい"
@@ -33935,7 +33935,7 @@
           "word": "次第",
           "reading": "しだい",
           "meaning_ru": "обстоятельства; зависеть от",
-          "meaning_en": "circumstances; depending on"
+          "meaning_en": "circumstances; sequence; depending on (after a noun); as soon as (after a verb stem)"
         }
       ]
     },
@@ -34415,7 +34415,7 @@
       "kanji": "援",
       "level": "N1",
       "meaning_ru": "помощь; поддержка",
-      "meaning_en": "abet; help; save",
+      "meaning_en": "assist; support; rescue",
       "raw_meaning_en": "abet; help; save",
       "readings": [
         "えんじょ"
@@ -35522,7 +35522,7 @@
       "kanji": "渉",
       "level": "N1",
       "meaning_ru": "переходить; участвовать; вести переговоры",
-      "meaning_en": "ford; go cross; transit; ferry; import; involve",
+      "meaning_en": "ford; cross; pass through; be involved; have dealings with",
       "raw_meaning_en": "ford; go cross; transit; ferry; import; involve",
       "readings": [
         "こうしょう"
@@ -35726,7 +35726,7 @@
           "word": "博士",
           "reading": "はかせ",
           "meaning_ru": "учёный; доктор",
-          "meaning_en": "scholar; doctor"
+          "meaning_en": "learned person; expert; scholar"
         }
       ]
     },
@@ -36260,7 +36260,7 @@
       "kanji": "修",
       "level": "N1",
       "meaning_ru": "изучать; совершенствовать; исправлять",
-      "meaning_en": "discipline; conduct oneself well; study; master",
+      "meaning_en": "discipline; conduct oneself well; study; master; repair",
       "raw_meaning_en": "discipline; conduct oneself well; study; master",
       "readings": [
         "しゅうり"
@@ -36314,7 +36314,7 @@
           "word": "軍隊",
           "reading": "ぐんたい",
           "meaning_ru": "армия",
-          "meaning_en": "army"
+          "meaning_en": "armed forces; troops"
         }
       ]
     },
@@ -36718,7 +36718,7 @@
       "kanji": "塁",
       "level": "N1",
       "meaning_ru": "укрепление; база",
-      "meaning_en": "bases; fort; rampart; walls; base(ball)",
+      "meaning_en": "base (baseball); fort; rampart; walls",
       "raw_meaning_en": "bases; fort; rampart; walls; base(ball)",
       "readings": [
         "いちるい"
@@ -37267,7 +37267,7 @@
       "kanji": "盛",
       "level": "N1",
       "meaning_ru": "процветать; быть в расцвете; наполнять",
-      "meaning_en": "boom; prosper; copulate",
+      "meaning_en": "pile up; serve (food); flourish; prosper; be vigorous; be in heat (of animals)",
       "raw_meaning_en": "boom; prosper; copulate",
       "readings": [
         "さかん"
@@ -37791,7 +37791,7 @@
           "word": "司会",
           "reading": "しかい",
           "meaning_ru": "ведение собрания",
-          "meaning_en": "chairing a meeting"
+          "meaning_en": "chairing a meeting; hosting an event"
         }
       ]
     },
@@ -38025,7 +38025,7 @@
       "kanji": "聴",
       "level": "N1",
       "meaning_ru": "слушать; выслушивать",
-      "meaning_en": "listen; headstrong; naughty; careful inquiry",
+      "meaning_en": "listen attentively; hear; heed; grant (a request)",
       "raw_meaning_en": "listen; headstrong; naughty; careful inquiry",
       "readings": [
         "ちょうかく"
@@ -38337,7 +38337,7 @@
       "kanji": "密",
       "level": "N1",
       "meaning_ru": "плотный; тайный; тщательный",
-      "meaning_en": "secrecy; density (pop); minuteness; carefulness",
+      "meaning_en": "secret; close; dense; detailed; meticulous",
       "raw_meaning_en": "secrecy; density (pop); minuteness; carefulness",
       "readings": [
         "ひみつ"
@@ -39074,7 +39074,7 @@
       "kanji": "致",
       "level": "N1",
       "meaning_ru": "приводить к; направлять; прилагать",
-      "meaning_en": "doth; do; send; forward; cause; exert; incur; engage",
+      "meaning_en": "do; send; forward; cause; exert; incur; engage",
       "raw_meaning_en": "doth; do; send; forward; cause; exert; incur; engage",
       "readings": [
         "いっち"
@@ -39718,7 +39718,7 @@
       "kanji": "枠",
       "level": "N1",
       "meaning_ru": "рамка; предел",
-      "meaning_en": "frame; framework; spindle; spool; bounding-box; (kokuji)",
+      "meaning_en": "frame; framework; spindle; spool; bounding box",
       "raw_meaning_en": "frame; framework; spindle; spool; bounding-box; (kokuji)",
       "readings": [
         "わく"
@@ -40592,7 +40592,7 @@
       "kanji": "譲",
       "level": "N1",
       "meaning_ru": "уступать; передавать",
-      "meaning_en": "defer; turnover; transfer; convey",
+      "meaning_en": "defer; hand over; transfer; convey",
       "raw_meaning_en": "defer; turnover; transfer; convey",
       "readings": [
         "ゆずる"
@@ -40737,7 +40737,7 @@
       "kanji": "挑",
       "level": "N1",
       "meaning_ru": "бросать вызов; добиваться",
-      "meaning_en": "challenge; contend for; make love to",
+      "meaning_en": "challenge; contend for; go up against",
       "raw_meaning_en": "challenge; contend for; make love to",
       "readings": [
         "ちょうせん"
@@ -41131,7 +41131,7 @@
       "kanji": "銭",
       "level": "N1",
       "meaning_ru": "деньги; монета; сен",
-      "meaning_en": "coin; .01 yen; money",
+      "meaning_en": "coin; money; sen (one hundredth of a yen)",
       "raw_meaning_en": "coin; .01 yen; money",
       "readings": [
         "こぜに"
@@ -41949,7 +41949,7 @@
       "kanji": "綱",
       "level": "N1",
       "meaning_ru": "канат; основной принцип",
-      "meaning_en": "hawser; class (genus); rope; cord; cable",
+      "meaning_en": "hawser; class (taxonomic rank); rope; cord; cable",
       "raw_meaning_en": "hawser; class (genus); rope; cord; cable",
       "readings": [
         "つな"
@@ -42703,7 +42703,7 @@
       "kanji": "華",
       "level": "N1",
       "meaning_ru": "цветок; великолепие; пышность",
-      "meaning_en": "splendor; flower; petal; shine; luster; ostentatious; showy; gay; gorgeous",
+      "meaning_en": "splendor; flower; petal; shine; luster; ostentatious; showy; brightly colored; gorgeous",
       "raw_meaning_en": "splendor; flower; petal; shine; luster; ostentatious; showy; gay; gorgeous",
       "readings": [
         "ごうか"
@@ -43464,7 +43464,7 @@
       "kanji": "妙",
       "level": "N1",
       "meaning_ru": "удивительный; тонкий; странный",
-      "meaning_en": "exquisite; strange; queer; mystery; miracle; excellent; delicate; charming",
+      "meaning_en": "exquisite; strange; odd; mystery; miracle; excellent; delicate; charming",
       "raw_meaning_en": "exquisite; strange; queer; mystery; miracle; excellent; delicate; charming",
       "readings": [
         "きみょう"
@@ -44175,7 +44175,7 @@
       "kanji": "旬",
       "level": "N1",
       "meaning_ru": "сезон; десятидневный период",
-      "meaning_en": "decameron; ten-day period; season (for specific products)",
+      "meaning_en": "ten-day period; peak season (for a specific food or product)",
       "raw_meaning_en": "decameron; ten-day period; season (for specific products)",
       "readings": [
         "げじゅん"
@@ -44684,7 +44684,7 @@
       "kanji": "距",
       "level": "N1",
       "meaning_ru": "расстояние; отстоять",
-      "meaning_en": "long-distance; spur; fetlock",
+      "meaning_en": "distance; spur; fetlock",
       "raw_meaning_en": "long-distance; spur; fetlock",
       "readings": [
         "きょり"
@@ -45098,7 +45098,7 @@
       "kanji": "斉",
       "level": "N1",
       "meaning_ru": "одинаковый; одновременный; упорядоченный",
-      "meaning_en": "adjusted; alike; equal; similar variety of",
+      "meaning_en": "uniform; alike; equal",
       "raw_meaning_en": "adjusted; alike; equal; similar variety of",
       "readings": [
         "いっせい"
@@ -47113,7 +47113,7 @@
       "kanji": "揚",
       "level": "N1",
       "meaning_ru": "поднимать; обжаривать во фритюре",
-      "meaning_en": "raise; elevate; hoist; praise; extol; fry in deep fat",
+      "meaning_en": "raise; elevate; hoist; praise; extol; deep-fry",
       "raw_meaning_en": "raise; elevate; hoist; praise; extol; fry in deep fat",
       "readings": [
         "あげる"
@@ -47506,7 +47506,7 @@
           "word": "山岳",
           "reading": "さんがく",
           "meaning_ru": "горные районы",
-          "meaning_en": "mountain regions"
+          "meaning_en": "mountains; mountain ranges"
         }
       ]
     },
@@ -48576,7 +48576,7 @@
       "kanji": "浄",
       "level": "N1",
       "meaning_ru": "чистый; очищать",
-      "meaning_en": "clean; purify; cleanse; exorcise; Manchu Dynasty",
+      "meaning_en": "clean; purify; cleanse; exorcise",
       "raw_meaning_en": "clean; purify; cleanse; exorcise; Manchu Dynasty",
       "readings": [
         "じょうか"
@@ -49078,7 +49078,7 @@
           "word": "拝啓",
           "reading": "はいけい",
           "meaning_ru": "уважаемый; начало письма",
-          "meaning_en": "Dear; opening of a letter"
+          "meaning_en": "formal opening of a letter (roughly 'Dear …')"
         }
       ]
     },
@@ -49644,7 +49644,7 @@
       "kanji": "栃",
       "level": "N1",
       "meaning_ru": "конский каштан",
-      "meaning_en": "horse chestnut; (kokuji)",
+      "meaning_en": "horse chestnut",
       "raw_meaning_en": "horse chestnut; (kokuji)",
       "readings": [
         "とち"
@@ -49729,7 +49729,7 @@
       "kanji": "緯",
       "level": "N1",
       "meaning_ru": "широта; уток; поперечное направление",
-      "meaning_en": "horizontal; woof; left & right; (parallels of) latitude; prediction",
+      "meaning_en": "horizontal; weft (crosswise threads); latitude",
       "raw_meaning_en": "horizontal; woof; left & right; (parallels of) latitude; prediction",
       "readings": [
         "いど"
@@ -50175,7 +50175,7 @@
       "kanji": "浸",
       "level": "N1",
       "meaning_ru": "погружать; пропитывать; смачивать",
-      "meaning_en": "immersed; soak; dip; steep; moisten; wet; dunk",
+      "meaning_en": "immerse; soak; dip; steep; moisten; wet; dunk",
       "raw_meaning_en": "immersed; soak; dip; steep; moisten; wet; dunk",
       "readings": [
         "ひたす"
@@ -52152,7 +52152,7 @@
       "kanji": "顕",
       "level": "N1",
       "meaning_ru": "явный; проявляться",
-      "meaning_en": "appear; existing",
+      "meaning_en": "appear; become visible; manifest",
       "raw_meaning_en": "appear; existing",
       "readings": [
         "けんびきょう"
@@ -52847,7 +52847,7 @@
       "kanji": "把",
       "level": "N1",
       "meaning_ru": "хватать; пучок",
-      "meaning_en": "grasp; faggot; bunch; counter for bundles",
+      "meaning_en": "grasp; bundle of sticks; bunch; counter for bundles",
       "raw_meaning_en": "grasp; faggot; bunch; counter for bundles",
       "readings": [
         "はあく"
@@ -53037,7 +53037,7 @@
       "kanji": "疾",
       "level": "N1",
       "meaning_ru": "быстрый; болезнь",
-      "meaning_en": "rapidly",
+      "meaning_en": "rapidly; illness",
       "raw_meaning_en": "rapidly",
       "readings": [
         "しっそう"
@@ -53639,7 +53639,7 @@
       "kanji": "辰",
       "level": "N1",
       "meaning_ru": "дракон в зодиаке; пятый знак",
-      "meaning_en": "sign of the dragon; 7-9AM; fifth sign of Chinese zodiac; shin dragon radical (no. 161)",
+      "meaning_en": "Dragon (fifth sign of the Chinese zodiac); 7–9 a.m. (traditional double hour)",
       "raw_meaning_en": "sign of the dragon; 7-9AM; fifth sign of Chinese zodiac; shin dragon radical (no. 161)",
       "readings": [
         "たつ"
@@ -53755,7 +53755,7 @@
           "word": "碁",
           "reading": "ご",
           "meaning_ru": "го; настольная игра",
-          "meaning_en": "go; board game"
+          "meaning_en": "Go (board game)"
         }
       ]
     },
@@ -54380,7 +54380,7 @@
           "word": "酔う",
           "reading": "よう",
           "meaning_ru": "пьянеть; укачиваться",
-          "meaning_en": "get drunk; feel motion sickness"
+          "meaning_en": "get drunk; get motion sickness"
         }
       ]
     },
@@ -55113,7 +55113,7 @@
       "kanji": "癒",
       "level": "N1",
       "meaning_ru": "исцелять; излечиваться",
-      "meaning_en": "healing; cure; quench (thirst); wreak",
+      "meaning_en": "heal; cure; soothe",
       "raw_meaning_en": "healing; cure; quench (thirst); wreak",
       "readings": [
         "いえる"
@@ -55689,7 +55689,7 @@
           "word": "弥生",
           "reading": "やよい",
           "meaning_ru": "третий месяц; старинное название",
-          "meaning_en": "third month; old name"
+          "meaning_en": "traditional name for the third lunar month"
         }
       ]
     },
@@ -56100,7 +56100,7 @@
       "kanji": "寮",
       "level": "N1",
       "meaning_ru": "общежитие",
-      "meaning_en": "dormitory; hostel; villa; tea pavillion",
+      "meaning_en": "dormitory; hostel; villa; tea pavilion",
       "raw_meaning_en": "dormitory; hostel; villa; tea pavillion",
       "readings": [
         "りょう"
@@ -56165,7 +56165,7 @@
       "kanji": "鵬",
       "level": "N1",
       "meaning_ru": "мифическая птица пэн",
-      "meaning_en": "phoenix",
+      "meaning_en": "Peng; giant mythical bird",
       "raw_meaning_en": "phoenix",
       "readings": [
         "たいほう"
@@ -56837,7 +56837,7 @@
       "kanji": "溝",
       "level": "N1",
       "meaning_ru": "канава; желоб; разрыв",
-      "meaning_en": "gutter; ditch; sewer; drain; 10**32",
+      "meaning_en": "gutter; ditch; sewer; drain; 10^32 (traditional numeral)",
       "raw_meaning_en": "gutter; ditch; sewer; drain; 10**32",
       "readings": [
         "みぞ"
@@ -57019,7 +57019,7 @@
           "word": "伯父",
           "reading": "おじ",
           "meaning_ru": "старший дядя",
-          "meaning_en": "uncle older than one's parent"
+          "meaning_en": "older brother of one's father or mother; husband of a parent's older sister"
         }
       ]
     },
@@ -57028,7 +57028,7 @@
       "kanji": "笹",
       "level": "N1",
       "meaning_ru": "карликовый бамбук",
-      "meaning_en": "bamboo grass; (kokuji)",
+      "meaning_en": "bamboo grass",
       "raw_meaning_en": "bamboo grass; (kokuji)",
       "readings": [
         "ささ"
@@ -57295,7 +57295,7 @@
       "kanji": "餓",
       "level": "N1",
       "meaning_ru": "голодать; голод",
-      "meaning_en": "starve; hungry; thirst",
+      "meaning_en": "starve; be hungry",
       "raw_meaning_en": "starve; hungry; thirst",
       "readings": [
         "きが"
@@ -57801,7 +57801,7 @@
       "kanji": "轄",
       "level": "N1",
       "meaning_ru": "управлять; ведать",
-      "meaning_en": "control; wedge",
+      "meaning_en": "control; jurisdiction",
       "raw_meaning_en": "control; wedge",
       "readings": [
         "かんかつ"
@@ -58550,7 +58550,7 @@
       "kanji": "弓",
       "level": "N1",
       "meaning_ru": "лук",
-      "meaning_en": "bow; bow (archery, violin)",
+      "meaning_en": "bow (archery or stringed instrument)",
       "raw_meaning_en": "bow; bow (archery, violin)",
       "readings": [
         "ゆみ"
@@ -58582,7 +58582,7 @@
       "kanji": "幣",
       "level": "N1",
       "meaning_ru": "деньги; подношение",
-      "meaning_en": "cash; bad habit; humble prefix; gift; Shinto offerings of cloth; rope; cut paper",
+      "meaning_en": "money; currency; Shinto offering",
       "raw_meaning_en": "cash; bad habit; humble prefix; gift; Shinto offerings of cloth; rope; cut paper",
       "readings": [
         "しへい"
@@ -59068,7 +59068,7 @@
           "word": "慌てる",
           "reading": "あわてる",
           "meaning_ru": "суетиться; паниковать",
-          "meaning_en": "fluster; panic"
+          "meaning_en": "panic; lose one's composure"
         }
       ]
     },
@@ -59716,7 +59716,7 @@
       "kanji": "閲",
       "level": "N1",
       "meaning_ru": "проверять; просматривать",
-      "meaning_en": "review; inspection; revision",
+      "meaning_en": "inspect; examine; peruse",
       "raw_meaning_en": "review; inspection; revision",
       "readings": [
         "えつらん"
@@ -59772,7 +59772,7 @@
       "kanji": "喝",
       "level": "N1",
       "meaning_ru": "окрик; бранить",
-      "meaning_en": "hoarse; scold",
+      "meaning_en": "shout; scold; rebuke",
       "raw_meaning_en": "hoarse; scold",
       "readings": [
         "かっさい"
@@ -59799,7 +59799,7 @@
       "kanji": "敢",
       "level": "N1",
       "meaning_ru": "смелый; отваживаться",
-      "meaning_en": "daring; brave; bold; sad; tragic; pitiful",
+      "meaning_en": "daring; brave; bold; dare to",
       "raw_meaning_en": "daring; brave; bold; sad; tragic; pitiful",
       "readings": [
         "ゆうかん"
@@ -60146,7 +60146,7 @@
       "kanji": "瑞",
       "level": "N1",
       "meaning_ru": "благоприятный знак; добрые предзнаменования",
-      "meaning_en": "congratulations",
+      "meaning_en": "auspicious sign; good omen",
       "raw_meaning_en": "congratulations",
       "readings": [
         "みずほ"
@@ -60725,7 +60725,7 @@
       "kanji": "享",
       "level": "N1",
       "meaning_ru": "получать; пользоваться; наслаждаться",
-      "meaning_en": "enjoy; receive; undergo; answer (phone); take; get; catch",
+      "meaning_en": "enjoy; receive; partake of",
       "raw_meaning_en": "enjoy; receive; undergo; answer (phone); take; get; catch",
       "readings": [
         "きょうじゅ"
@@ -60827,7 +60827,7 @@
       "kanji": "藩",
       "level": "N1",
       "meaning_ru": "княжество; владение",
-      "meaning_en": "clan; enclosure",
+      "meaning_en": "feudal domain",
       "raw_meaning_en": "clan; enclosure",
       "readings": [
         "はん"
@@ -63506,7 +63506,7 @@
       "kanji": "酪",
       "level": "N1",
       "meaning_ru": "молочные продукты",
-      "meaning_en": "dairy products; whey; broth; fruit juice",
+      "meaning_en": "dairy products",
       "raw_meaning_en": "dairy products; whey; broth; fruit juice",
       "readings": [
         "らくのう"
@@ -63906,7 +63906,7 @@
           "word": "琉球",
           "reading": "りゅうきゅう",
           "meaning_ru": "Рюкю; название островов",
-          "meaning_en": "Ryukyu; island name"
+          "meaning_en": "Ryukyu Islands; historical Ryukyu Kingdom"
         }
       ]
     },
@@ -65874,7 +65874,7 @@
       "kanji": "嫡",
       "level": "N1",
       "meaning_ru": "законный наследник; прямое происхождение",
-      "meaning_en": "legitimate wife; direct descent (non-bastard)",
+      "meaning_en": "legitimate wife; legitimate or direct line of descent",
       "raw_meaning_en": "legitimate wife; direct descent (non-bastard)",
       "readings": [
         "ちゃくし"
@@ -65893,7 +65893,7 @@
           "word": "嫡子",
           "reading": "ちゃくし",
           "meaning_ru": "законный наследник",
-          "meaning_en": "legitimate heir"
+          "meaning_en": "legitimate child; legitimate heir"
         }
       ]
     },
@@ -66036,7 +66036,7 @@
       "kanji": "嚇",
       "level": "N1",
       "meaning_ru": "угрожать; устрашать",
-      "meaning_en": "menacing; dignity; majesty; threaten",
+      "meaning_en": "threaten; intimidate",
       "raw_meaning_en": "menacing; dignity; majesty; threaten",
       "readings": [
         "いかく"
@@ -66123,7 +66123,7 @@
       "kanji": "暢",
       "level": "N1",
       "meaning_ru": "свободный; плавный",
-      "meaning_en": "stretch",
+      "meaning_en": "smooth; fluent; without hindrance",
       "raw_meaning_en": "stretch",
       "readings": [
         "りゅうちょう"
@@ -67088,7 +67088,7 @@
       "kanji": "鮎",
       "level": "N1",
       "meaning_ru": "аю; пресноводная рыба",
-      "meaning_en": "freshwater trout; smelt",
+      "meaning_en": "ayu; sweetfish",
       "raw_meaning_en": "freshwater trout; smelt",
       "readings": [
         "あゆ"
@@ -70421,7 +70421,7 @@
       "kanji": "悌",
       "level": "N1",
       "meaning_ru": "уважение к старшим братьям",
-      "meaning_en": "serving our elders",
+      "meaning_en": "respect or serve one's elder siblings",
       "raw_meaning_en": "serving our elders",
       "readings": [
         "こうてい"
@@ -70550,7 +70550,7 @@
       "kanji": "柚",
       "level": "N1",
       "meaning_ru": "юдзу; цитрус",
-      "meaning_en": "citron",
+      "meaning_en": "yuzu; a fragrant citrus fruit",
       "raw_meaning_en": "citron",
       "readings": [
         "ゆず"
@@ -71376,7 +71376,7 @@
           "word": "咽喉",
           "reading": "いんこう",
           "meaning_ru": "глотка",
-          "meaning_en": "pharynx"
+          "meaning_en": "throat; pharynx and larynx"
         }
       ]
     },
@@ -72381,7 +72381,7 @@
       "kanji": "朕",
       "level": "N1",
       "meaning_ru": "императорское местоимение «я»",
-      "meaning_en": "majestic plural; imperial we",
+      "meaning_en": "I (imperial first-person pronoun)",
       "raw_meaning_en": "majestic plural; imperial we",
       "readings": [
         "ちん"
@@ -72408,7 +72408,7 @@
       "kanji": "柊",
       "level": "N1",
       "meaning_ru": "падуб",
-      "meaning_en": "holly",
+      "meaning_en": "false holly; holly osmanthus",
       "raw_meaning_en": "holly",
       "readings": [
         "ひいらぎ"
@@ -72429,7 +72429,7 @@
           "word": "柊",
           "reading": "ひいらぎ",
           "meaning_ru": "падуб",
-          "meaning_en": "holly"
+          "meaning_en": "false holly; holly osmanthus"
         }
       ]
     },
@@ -73383,7 +73383,7 @@
       "kanji": "璧",
       "level": "N1",
       "meaning_ru": "нефритовый диск; совершенство",
-      "meaning_en": "sphere; ball",
+      "meaning_en": "flat jade disk with a central hole",
       "raw_meaning_en": "sphere; ball",
       "readings": [
         "かんぺき"
@@ -73818,7 +73818,7 @@
           "word": "綸子",
           "reading": "りんず",
           "meaning_ru": "риндзу; узорчатый шёлк",
-          "meaning_en": "rinz; figured silk"
+          "meaning_en": "rinzu; figured silk damask"
         }
       ]
     },
@@ -73945,7 +73945,7 @@
       "kanji": "胤",
       "level": "N1",
       "meaning_ru": "потомок; потомство",
-      "meaning_en": "descendent; issue; offspring",
+      "meaning_en": "descendant; issue; offspring",
       "raw_meaning_en": "descendent; issue; offspring",
       "readings": [
         "こういん"
@@ -74950,7 +74950,7 @@
           "word": "失踪",
           "reading": "しっそう",
           "meaning_ru": "исчезновение",
-          "meaning_en": "mysterious disappearance"
+          "meaning_en": "disappearance; going missing"
         }
       ]
     },
@@ -75052,7 +75052,7 @@
       "kanji": "酎",
       "level": "N1",
       "meaning_ru": "крепкий алкогольный напиток",
-      "meaning_en": "sake",
+      "meaning_en": "strong liquor; distilled liquor (in 焼酎)",
       "raw_meaning_en": "sake",
       "readings": [
         "しょうちゅう"

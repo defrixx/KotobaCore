@@ -2,9 +2,22 @@ import Foundation
 import CryptoKit
 import KotobaCoreCore
 
+private let testTemporaryDirectory: URL = {
+    guard let path = ProcessInfo.processInfo.environment["KOTOBA_TEST_TMPDIR"] else {
+        return FileManager.default.temporaryDirectory
+    }
+    precondition(path.hasPrefix("/"), "KOTOBA_TEST_TMPDIR must be absolute")
+    let url = URL(fileURLWithPath: path, isDirectory: true).resolvingSymlinksInPath()
+    var directory: ObjCBool = false
+    precondition(FileManager.default.fileExists(atPath: url.path, isDirectory: &directory) && directory.boolValue,
+                 "KOTOBA_TEST_TMPDIR must be an existing directory")
+    return url
+}()
+
 struct KotobaCoreCoreTestRunner {
     static func main() {
         var suite = TestSuite()
+        suite.run("System language follows the locale and preserves explicit choices", testSystemLanguage)
         suite.run("WordValidator accepts hiragana reading", testWordValidatorAcceptsHiraganaReading)
         suite.run("WordValidator rejects katakana reading", testWordValidatorRejectsKatakanaReading)
         suite.run("WordValidator allows grammar reading hints", testWordValidatorAllowsGrammarReadingHints)
@@ -42,6 +55,7 @@ struct KotobaCoreCoreTestRunner {
         suite.run("Session planner enforces new limit across the local day", testSessionPlannerDailyNewLimit)
         suite.run("Session planner random order is seeded and shuffled", testSessionPlannerRandomOrder)
         suite.run("Answer options skip duplicates", testAnswerOptionsSkipDuplicates)
+        suite.run("Study cue collisions use visible context", testStudyCueCollisions)
         suite.run("Answer options clean leading Japanese hints", testAnswerOptionsCleanLeadingJapaneseHints)
         suite.run("Answer options use localized English fields", testAnswerOptionsUseLocalizedEnglishFields)
         suite.run("Answer options are deterministic with seeded RNG", testAnswerOptionsSeededRandomization)
@@ -72,7 +86,7 @@ struct KotobaCoreCoreTestRunner {
                 for level in JLPTLevel.allCases {
                     try expect(payload.words.filter { $0.level == level }.count == 100, "wrong level count")
                 }
-                let url = FileManager.default.temporaryDirectory
+                let url = testTemporaryDirectory
                     .appendingPathComponent("KotobaCoreVocabularyPreview-\(UUID().uuidString)")
                     .appendingPathExtension("sqlite")
                 defer { try? FileManager.default.removeItem(at: url) }
@@ -255,6 +269,37 @@ private func makeWord(
         createdAt: createdAt,
         updatedAt: createdAt
     )
+}
+
+private func testSystemLanguage() throws {
+    let ru = Locale(identifier: "ru_RU")
+    let en = Locale(identifier: "en_GB")
+    let ja = Locale(identifier: "ja_JP")
+    let system = AppLanguage.system
+    try expect(system.resolved(systemLocale: ru) == .ru, "Russian system should select Russian")
+    try expect(system.resolved(systemLocale: en) == .en, "English system should select English")
+    try expect(system.resolved(systemLocale: ja) == .en, "unsupported system language should select English")
+    try expect(AppLanguage.en.resolved(systemLocale: ru) == .en, "explicit English should override Russian")
+    try expect(AppLanguage.ru.resolved(systemLocale: en) == .ru, "explicit Russian should override English")
+    try expect(AppSettings().language == .system, "new profile should use System")
+    let legacy = try JSONDecoder().decode(AppSettings.self, from: Data("{}".utf8))
+    try expect(legacy.language == .system, "settings with no language should use System")
+    for language in AppLanguage.allCases {
+        let encoded = try JSONEncoder().encode(AppSettings(language: language))
+        let decoded = try JSONDecoder().decode(AppSettings.self, from: encoded)
+        try expect(decoded.language == language, "saved language should round-trip without change")
+    }
+
+    var word = makeWord(translation: "есть", definition: "принимать пищу")
+    word.translationEN = "eat"
+    word.definitionEN = "consume food"
+    word.exampleRU = "Я ем."
+    word.exampleEN = "I eat."
+    let japaneseSystem = system.resolved(systemLocale: ja)
+    try expect(word.localizedTranslation(for: japaneseSystem) == "eat", "use English card translation")
+    try expect(word.localizedDefinition(for: japaneseSystem) == "consume food", "use English card definition")
+    try expect(word.localizedExampleTranslation(for: japaneseSystem) == "I eat.", "use English example translation")
+    try expect(word.localizedTranslation(for: system.resolved(systemLocale: ru)) == "есть", "use Russian card translation")
 }
 
 private func testWordValidatorAcceptsHiraganaReading() throws {
@@ -575,7 +620,7 @@ private func testGrammarFavoriteSelection() throws {
     try expectError(.invalidSuggestion) { try select(["openjlpt-a"], missing, suggestions(missing)) }
     try expectError(.legacyFavoriteNotUnavailable) { try select(["openjlpt-a"], retained, suggestions(retained)) }
 
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("GrammarSelection-\(UUID().uuidString).sqlite")
+    let url = testTemporaryDirectory.appendingPathComponent("GrammarSelection-\(UUID().uuidString).sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
     let store = try SQLiteWordStore(path: url.path)
     let original = AppSettings(language: .en, favoriteGrammarIDs: favorites)
@@ -609,7 +654,8 @@ private func testGrammarFavoriteSelection() throws {
 private func testGrammarResourceLoaderAndAudit() throws {
     let url = URL(fileURLWithPath: "Sources/KotobaCoreApp/Resources/Grammar/grammar_points.json")
     let payload = try GrammarResourceLoader.load(from: url)
-    try expect(payload.points.count == 526, "expected bundled OpenJLPT grammar payload")
+    try expect(payload.points.count == 527, "expected bundled grammar reference")
+    try expect(payload.points.contains { $0.id == "kotobacore-te-yokatta" && $0.level == .n4 }, "expected the N4 relief pattern")
     try expect(payload.points.allSatisfy { !$0.meaningRU.isEmpty && !$0.explanationRU.isEmpty && !$0.exampleRU.isEmpty }, "expected populated RU grammar fields")
     try expect(payload.points.allSatisfy { !$0.meaningEN.isEmpty && !$0.explanationEN.isEmpty && !$0.exampleEN.isEmpty }, "expected populated EN grammar fields")
     try expect(payload.points.allSatisfy { !englishDisplayTitle(for: $0).containsCyrillic }, "expected English grammar display titles without Cyrillic")
@@ -617,7 +663,7 @@ private func testGrammarResourceLoaderAndAudit() throws {
 
     let report = GrammarResourceAuditor.audit(payload, requireAllLevels: true)
     try expect(report.passed, "expected N5-N1 grammar resource to pass content audit: \(report.issues.prefix(10))")
-    let expectedCounts: [JLPTLevel: Int] = [.n5: 81, .n4: 98, .n3: 101, .n2: 123, .n1: 123]
+    let expectedCounts: [JLPTLevel: Int] = [.n5: 81, .n4: 99, .n3: 101, .n2: 123, .n1: 123]
     try expect(report.countsByLevel == expectedCounts, "unexpected grammar level counts")
 }
 
@@ -765,6 +811,30 @@ private func testSessionPlannerRandomOrder() throws {
     try expect(first.map(\.id) != words.map(\.id), "expected random mode to shuffle input")
 }
 
+private func testStudyCueCollisions() throws {
+    try expect(AnswerOptionGenerator.cuesAreEquivalent("イン", "　ｲﾝ "), "same reading cannot be scored two ways")
+    try expect(AnswerOptionGenerator.cuesAreEquivalent("いん  □", "いん　□"), "normalize cue whitespace")
+    try expect(!AnswerOptionGenerator.cuesAreEquivalent("てんいん 店□", "びょういん 病□"), "distinguish masked words")
+    try expect(!AnswerOptionGenerator.cuesAreEquivalent("いん 店□", "いん 病□"), "distinguish same readings with different visible contexts")
+    let employee = makeWord(kanji: "員", hiragana: "いん", translation: "работник", level: .n4)
+    let institute = makeWord(kanji: "院", hiragana: "いん", translation: "институт", level: .n4)
+    let office = makeWord(kanji: "室", hiragana: "しつ", translation: "комната", level: .n4)
+    let generator = AnswerOptionGenerator()
+    let candidates = [employee, institute, office, office]
+    let ambiguous = generator.contextualOptions(
+        for: employee, candidates: candidates, requestedCount: 4, language: .ru,
+        cue: { $0.wordHiragana }, response: { $0.wordKanji }
+    )
+    try expect(Set(ambiguous.map(\.text)) == ["員", "室"], "same visible cue excluded and duplicate option omitted")
+    try expect(ambiguous.filter(\.isCorrect).map(\.text) == ["員"], "exactly one justified correct answer")
+    let contextual = generator.contextualOptions(
+        for: employee, candidates: candidates, requestedCount: 4, language: .ru,
+        cue: { $0.id == employee.id ? "てんいん 店□" : $0.id == institute.id ? "びょういん 病□" : "しつ □" },
+        response: { $0.wordKanji }, accepts: { $0.id != office.id }
+    )
+    try expect(Set(contextual.map(\.text)) == ["員", "院"], "distinct contexts remain and incompatible choices are excluded")
+}
+
 private func testAnswerOptionsSkipDuplicates() throws {
     let correct = makeWord(translation: "большой")
     let duplicate = makeWord(kanji: "大きな", hiragana: "おおきな", translation: "большой")
@@ -854,7 +924,7 @@ private func testAnswerOptionsCorrectPositionDistribution() throws {
 }
 
 private func testSQLiteWordStoreRoundTrip() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreCoreTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -889,7 +959,7 @@ private func testCSVParserQuotedFields() throws {
 }
 
 private func testCSVImportDryRun() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreCSVDryRun-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -905,7 +975,7 @@ private func testCSVImportDryRun() throws {
 }
 
 private func testCSVImportPartial() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreCSVPartial-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -930,7 +1000,7 @@ private func testCSVImportPartial() throws {
 }
 
 private func testCSVUserImportRejectsNewBuiltinRecords() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreCSVUserImport-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -952,7 +1022,7 @@ private func testCSVUserImportRejectsNewBuiltinRecords() throws {
 }
 
 private func testCSVImportBackupHook() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreCSVBackupHook-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -976,7 +1046,7 @@ private func testCSVImportBackupHook() throws {
 }
 
 private func testBackupServiceCreatesArchive() throws {
-    let root = FileManager.default.temporaryDirectory
+    let root = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBackupTest-\(UUID().uuidString)", isDirectory: true)
     let dbURL = root.appendingPathComponent("kotobacore.sqlite")
     let backupDir = root.appendingPathComponent("backups", isDirectory: true)
@@ -986,7 +1056,7 @@ private func testBackupServiceCreatesArchive() throws {
     let store = try SQLiteWordStore(path: dbURL.path)
     try store.upsertWord(makeWord())
 
-    let service = BackupService()
+    let service = BackupService(stagingRoot: testTemporaryDirectory)
     let archiveURL = try service.createBackup(
         databasePath: dbURL.path,
         destinationDirectory: backupDir,
@@ -1015,7 +1085,7 @@ private func testBackupServiceCreatesArchive() throws {
 }
 
 private func testBackupServiceRestoresArchive() throws {
-    let root = FileManager.default.temporaryDirectory
+    let root = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreRestoreTest-\(UUID().uuidString)", isDirectory: true)
     defer { try? FileManager.default.removeItem(at: root) }
     try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -1034,7 +1104,7 @@ private func testBackupServiceRestoresArchive() throws {
         try currentStore.upsertWord(makeWord(kanji: "水", hiragana: "みず", translation: "вода"))
     }
 
-    let service = BackupService()
+    let service = BackupService(stagingRoot: testTemporaryDirectory)
     let archive = try service.createBackup(
         databasePath: sourceDB.path,
         destinationDirectory: backupDir,
@@ -1056,7 +1126,7 @@ private func testBackupServiceRestoresArchive() throws {
 }
 
 private func testSQLiteSessionAndAnswerHistory() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreSessionTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1105,7 +1175,7 @@ private func testSQLiteSessionAndAnswerHistory() throws {
 }
 
 private func testSQLiteBuiltinOverrides() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreOverrideTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1183,7 +1253,7 @@ private func testStatisticsSnapshot() throws {
 }
 
 private func testSQLiteSettings() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreSettingsTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1210,7 +1280,7 @@ private func testSQLiteSettings() throws {
 }
 
 private func testSettingsFavoriteUpdates() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreFavoriteSettings-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1234,7 +1304,7 @@ private func testSettingsFavoriteUpdates() throws {
 }
 
 private func testSQLiteAtomicSettings() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreAtomicSettings-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1323,8 +1393,7 @@ private func testBuiltinDictionaryLoader() throws {
 private func testFreshBundledDictionaryInstall() throws {
     let root = URL(fileURLWithPath: "Sources/KotobaCoreApp/Resources")
     let vocabulary = try BuiltinDictionaryLoader.loadPayload(
-        from: Data(contentsOf: root.appendingPathComponent("BuiltinDictionaries/builtin_dictionary.json")),
-        exactCountPerLevel: true
+        from: Data(contentsOf: root.appendingPathComponent("BuiltinDictionaries/builtin_dictionary.json"))
     )
     let kanji = try BuiltinDictionaryLoader.loadPayload(
         from: Data(contentsOf: root.appendingPathComponent("Kanji/kanji_cards.json")),
@@ -1335,13 +1404,15 @@ private func testFreshBundledDictionaryInstall() throws {
         createdAt: vocabulary.createdAt,
         words: vocabulary.words + kanji.words
     )
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("FreshBuiltin-\(UUID().uuidString).sqlite")
+    let url = testTemporaryDirectory.appendingPathComponent("FreshBuiltin-\(UUID().uuidString).sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
     let store = try SQLiteWordStore(path: url.path)
     _ = try BuiltinDictionaryInstaller.install(payload: combined, into: store)
     let installed = try store.fetchWords()
-    try expect(installed.count == 2883, "expected all fresh vocabulary and kanji cards")
-    try expect(installed.filter { $0.cardType == .vocabulary }.count == 500, "expected 500 vocabulary cards")
+    try expect(installed.count == vocabulary.words.count + kanji.words.count, "expected all bundled cards")
+    let installedVocabulary = installed.filter { $0.cardType == .vocabulary }
+    try expect(installedVocabulary.count == 525, "expected 525 vocabulary cards")
+    try expect(installedVocabulary.filter { $0.level == .n5 }.count == 125, "expected 125 N5 cards")
     try expect(installed.filter { $0.cardType == .kanji }.count == 2383, "expected 2383 kanji cards")
 }
 
@@ -1437,7 +1508,7 @@ private func testVocabularyMigrationRehearsal(at path: String) throws {
     matched.nextReviewAt = now.addingTimeInterval(400)
     unmatched.status = .learning
     unmatched.reviewCount = 3
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreVocabularyRehearsal-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1498,7 +1569,7 @@ private func testKanjiMigrationRehearsal(at path: String) throws {
     old.streak = 3
     old.isArchived = true
 
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreKanjiRehearsal-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1550,7 +1621,7 @@ private func testKanjiMigrationRehearsal(at path: String) throws {
 }
 
 private func testBuiltinDictionaryRejectsMalformedPackages() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreMalformedBuiltin-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1592,7 +1663,7 @@ private func testBuiltinDictionaryRejectsMalformedPackages() throws {
 }
 
 private func testBuiltinDictionaryIdentityMismatchRollback() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinIdentity-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1641,7 +1712,7 @@ private func testBuiltinDictionaryIdentityMismatchRollback() throws {
 }
 
 private func testBuiltinDictionaryCollisionRollback() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinCollision-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1674,7 +1745,7 @@ private func testBuiltinDictionaryCollisionRollback() throws {
 }
 
 private func testBuiltinDictionaryInstallerPreservesProgress() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinInstallTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1749,7 +1820,7 @@ private func testBuiltinDictionaryInstallerPreservesProgress() throws {
 }
 
 private func testBuiltinOverrideSurvivesDictionaryUpdate() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinOverrideUpdateTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1821,7 +1892,7 @@ private func testBuiltinVocabularyConflictDetector() throws {
 }
 
 private func testBuiltinDictionaryInstallerPreservesMissingWords() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinPreserveMissing-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }
@@ -1877,7 +1948,7 @@ private func testBuiltinDictionaryInstallerPreservesMissingWords() throws {
 }
 
 private func testBuiltinDictionaryInstallerArchivesMissingWords() throws {
-    let url = FileManager.default.temporaryDirectory
+    let url = testTemporaryDirectory
         .appendingPathComponent("KotobaCoreBuiltinArchiveMissingTest-\(UUID().uuidString)")
         .appendingPathExtension("sqlite")
     defer { try? FileManager.default.removeItem(at: url) }

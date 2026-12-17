@@ -1,6 +1,6 @@
 # Built-in vocabulary
 
-The bundled vocabulary contains 100 entries for each JLPT level N5–N1 and is
+The bundled starter vocabulary contains 125 N5 entries and 100 each for N4–N1, and is
 installed alongside the kanji-card resource. The resource manifest records its
 hash, byte count and level counts. Parts of speech use a conservative mapping;
 mixed or context-dependent cases remain `other`. Definitions repeat short

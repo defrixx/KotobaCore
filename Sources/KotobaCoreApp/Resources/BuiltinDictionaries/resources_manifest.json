@@ -1,12 +1,12 @@
 {
-  "dictionaryVersion": "2026.11-openjlpt-vocabulary-pos7-0d1d341",
-  "generatedAt": "2026-11-27T00:00:00.000Z",
+  "dictionaryVersion": "2026.11-openjlpt-vocabulary-pos7-0d1d341+editorial-20261217+en-review-20261217",
+  "generatedAt": "2026-12-17T00:00:00.000Z",
   "files": [
     {
       "path": "builtin_dictionary.json",
-      "byteCount": 575555,
-      "sha256": "0d0c16ebcae6c13f3f3068379c4da7cef2d9302d2b5e6f11cd54c524474bcb07",
-      "wordCount": 500
+      "byteCount": 602742,
+      "sha256": "97366e1cbb71a4993a969668acd9c12f531e7d050546a7ef43950c42632c2381",
+      "wordCount": 525
     }
   ],
   "levelCounts": {
@@ -14,6 +14,6 @@
     "N2": 100,
     "N3": 100,
     "N4": 100,
-    "N5": 100
+    "N5": 125
   }
 }

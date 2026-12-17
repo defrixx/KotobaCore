@@ -1,4 +1,5 @@
 import Foundation
+import CryptoKit
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let resources = root.appendingPathComponent("Sources/KotobaCoreApp/Resources")
@@ -13,6 +14,12 @@ func text(_ object: [String: Any], _ key: String) -> String {
 
 func hasCyrillic(_ value: String) -> Bool {
     value.unicodeScalars.contains { (0x0400...0x052F).contains(Int($0.value)) }
+}
+
+func hasHiraganaReading(_ value: String) -> Bool {
+    let scalars = value.trimmingCharacters(in: .whitespacesAndNewlines).unicodeScalars
+    return scalars.contains { (0x3041...0x3096).contains($0.value) } &&
+        scalars.allSatisfy { (0x3041...0x309F).contains($0.value) || [0x20, 0x3000, 0x30FC].contains($0.value) }
 }
 
 func hasJapanese(_ value: String) -> Bool {
@@ -73,6 +80,23 @@ func fail(_ value: String) { failures.append(value) }
 let dictionary = try object("BuiltinDictionaries/builtin_dictionary.json") as? [String: Any] ?? [:]
 let words = dictionary["words"] as? [[String: Any]] ?? []
 let levels = Set(["N5", "N4", "N3", "N2", "N1"])
+let vocabularyData = try Data(contentsOf: resources.appendingPathComponent("BuiltinDictionaries/builtin_dictionary.json"))
+let manifest = try object("BuiltinDictionaries/resources_manifest.json") as? [String: Any] ?? [:]
+let manifestFiles = manifest["files"] as? [[String: Any]] ?? []
+let actualVocabularyCounts = Dictionary(grouping: words, by: { text($0, "level") }).mapValues(\.count)
+let vocabularyDigest = SHA256.hash(data: vocabularyData).map { String(format: "%02x", $0) }.joined()
+if let entry = manifestFiles.first(where: { text($0, "path") == "builtin_dictionary.json" }) {
+    if entry["byteCount"] as? Int != vocabularyData.count ||
+        entry["wordCount"] as? Int != words.count || text(entry, "sha256") != vocabularyDigest {
+        fail("built-in vocabulary content does not match its manifest")
+    }
+} else {
+    fail("built-in vocabulary manifest entry missing")
+}
+if manifest["levelCounts"] as? [String: Int] != actualVocabularyCounts ||
+    text(manifest, "dictionaryVersion") != text(dictionary, "dictionaryVersion") {
+    fail("built-in vocabulary levels or version do not match its manifest")
+}
 let requiredWordKeys = Set([
     "id", "wordKanji", "wordHiragana", "translationRU", "translationEN", "definitionRU", "definitionEN",
     "level", "partOfSpeech", "exampleJP", "exampleRU", "exampleEN", "tags", "cardType", "isUserAdded",
@@ -94,6 +118,7 @@ for word in words {
     if !missing.isEmpty { fail("dictionary \(id): missing keys \(missing.sorted())") }
     if !levels.contains(text(word, "level")) { fail("dictionary \(id): invalid level") }
     if text(word, "cardType") != "vocabulary" { fail("dictionary \(id): expected vocabulary cardType") }
+    if !hasHiraganaReading(text(word, "wordHiragana")) { fail("dictionary \(id): invalid hiragana reading") }
     if word["isUserAdded"] as? Bool != false || word["isArchived"] as? Bool != false { fail("dictionary \(id): invalid builtin flags") }
     if text(word, "status") != "new" || (word["reviewCount"] as? Int) != 0 || (word["correctCount"] as? Int) != 0 || (word["wrongCount"] as? Int) != 0 { fail("dictionary \(id): non-pristine SRS state") }
     if (word["easeFactor"] as? Double) != 2.5 || (word["intervalDays"] as? Int) != 0 || (word["lastIntervalDays"] as? Int) != 0 || (word["lapses"] as? Int) != 0 || (word["streak"] as? Int) != 0 { fail("dictionary \(id): invalid SRS defaults") }
@@ -149,6 +174,7 @@ for detail in details {
     if UUID(uuidString: id) == nil || !detailIDs.insert(id).inserted { fail("kanji detail \(id): invalid or duplicate UUID") }
     guard let matches = cardsByID[id], matches.count == 1, let card = matches.first else { fail("kanji detail \(id): missing or duplicate card"); continue }
     if text(card, "wordKanji") != text(detail, "kanji") || text(card, "level") != text(detail, "level") || text(card, "translationRU") != text(detail, "meaning_ru") { fail("kanji \(id): detail/card identity mismatch") }
+    if !hasHiraganaReading(text(card, "wordHiragana")) { fail("kanji \(id): invalid card reading") }
     let examples = detail["examples"] as? [[String: Any]] ?? []
     if examples.isEmpty { fail("kanji \(id): empty examples") }
     let expectedJP = examples.prefix(3).map { text($0, "word") }.joined(separator: "、")
@@ -156,7 +182,7 @@ for detail in details {
     if text(card, "exampleJP") != expectedJP || text(card, "exampleRU") != expectedRU { fail("kanji \(id): examples out of sync") }
     for example in examples {
         if !text(example, "word").contains(text(detail, "kanji")) { fail("kanji \(id): example does not contain target character") }
-        if !hasJapanese(text(example, "reading")) { fail("kanji \(id): invalid example reading") }
+        if !hasHiraganaReading(text(example, "reading")) { fail("kanji \(id): invalid hiragana example reading") }
         if !hasCyrillic(text(example, "meaning_ru")) { fail("kanji \(id): untranslated Russian example") }
         if hasCyrillic(text(example, "meaning_en")) { fail("kanji \(id): Cyrillic in English example") }
     }

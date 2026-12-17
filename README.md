@@ -11,7 +11,7 @@ KotobaCore is a local-first Japanese learning app for macOS, built with SwiftUI.
 ## Features
 
 - Spaced repetition for vocabulary and kanji, with scheduled reviews and progress tracking.
-- 500 built-in vocabulary cards (100 per JLPT level), plus kanji cards and detailed readings, meanings, and examples.
+- 525 built-in starter vocabulary cards (125 for N5, 100 each for N4–N1), plus kanji cards and detailed readings, meanings, and examples.
 - Searchable dictionary with custom entries, editing, filters, and archive support.
 - Grammar reference, kana practice, and bilingual Japanese learning reference materials.
 - English and Russian interface and learning content.
@@ -28,6 +28,8 @@ The JLPT level assignments are unofficial study aids, not an official syllabus o
 3. Run `swift run KotobaCore` to launch the app directly from source, or use `Scripts/package_app.sh` to create a local app bundle.
 4. After packaging, open `dist/KotobaCore.app` in Finder. You can copy it to your Applications folder for future launches. The locally built bundle is ad-hoc signed, not notarized for external distribution.
 5. Open the app, choose your study section and level, study new cards, and return regularly for scheduled reviews.
+
+The default language setting is **System**: the interface and learning content use Russian on a Russian system and English otherwise. Choose **English** or **Русский** explicitly in Settings to override it.
 
 No separate dictionary download or account registration is needed. The bundled learning content is installed locally on first launch.
 
@@ -144,7 +146,7 @@ The production dictionary resource must be:
 Sources/KotobaCoreApp/Resources/BuiltinDictionaries/builtin_dictionary.json
 ```
 
-The vocabulary payload contains exactly 100 cards for each level N5–N1. The
+The vocabulary payload contains 125 N5 cards and 100 each for N4–N1. It is a starter selection, not an exhaustive JLPT list. The
 app also installs the paired kanji cards and detail resources. Their sources,
 licences and attribution are documented in [third-party notices](THIRD_PARTY_NOTICES.md).
 See the [built-in dictionary notes](Sources/KotobaCoreApp/Resources/BuiltinDictionaries/README.md)

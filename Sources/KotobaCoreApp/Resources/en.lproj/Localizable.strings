@@ -212,7 +212,8 @@
 "settings.reports" = "Reports";
 "settings.show_definition_after_answer" = "Show definition after answer";
 "settings.show_example_after_answer" = "Show example after answer";
-"settings.show_furigana" = "Show furigana";
+"settings.show_furigana" = "Show reading hints on hover";
+"study.read_whole_word" = "Read the whole word";
 "settings.storage" = "Storage";
 "settings.theme" = "Theme";
 "status.abandoned" = "abandoned";
@@ -358,7 +359,7 @@
 "editor.usage_note_ru" = "Usage note RU";
 "editor.word_kanji" = "Word / kanji";
 "onboarding.description" = "Choose your current JLPT level. KotobaCore will activate this level and all lower levels.";
-"onboarding.builtin_sets_note" = "A starter set is already included: 5575 real JLPT N5-N1 vocabulary cards, including the Downloads PDF vocabularies and your Yandex Disk vocabulary. After continuing, you can study immediately or add your own words.";
+"onboarding.builtin_sets_note" = "A starter set of N5–N1 vocabulary and kanji is included. You can start studying or add your own words.";
 "onboarding.language" = "Language";
 "onboarding.jlpt_level" = "JLPT level";
 "onboarding.selected_sets_format" = "Active sets: %@.";
@@ -397,3 +398,11 @@
 "settings.document_notices" = "Notices";
 "settings.document_unavailable" = "Could not open the document bundled with the app.";
 "settings.document_loading" = "Opening document…";
+
+"study.same_missing_kanji" = "All □ slots represent the same kanji";
+
+"onboarding.level_hint" = "Choose N5 if you’re just starting. A higher level also includes all earlier levels.";
+"onboarding.start_ten" = "Start with 10 new words";
+"onboarding.open_app" = "Open the app";
+"study.new_today_format" = "New today: %d";
+"study.review_today_format" = "Due for review today: %d";

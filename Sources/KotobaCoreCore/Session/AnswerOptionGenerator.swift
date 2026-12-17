@@ -59,6 +59,43 @@ public struct AnswerOptionGenerator: Sendable {
         return result
     }
 
+    public func contextualOptions(
+        for word: Word,
+        candidates: [Word],
+        requestedCount: Int,
+        language: AppLanguage,
+        cue: (Word) -> String,
+        response: (Word) -> String,
+        accepts: (Word) -> Bool = { _ in true }
+    ) -> [AnswerOption] {
+        let correctText = response(word).trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !correctText.isEmpty else { return [] }
+        let currentCue = cue(word)
+        var seen = Set([correctText.normalizedOption])
+        var choices = [AnswerOption(text: correctText, definition: word.localizedDefinition(for: language), isCorrect: true)]
+        let count = max(1, requestedCount)
+        for candidate in candidates.shuffled() {
+            guard choices.count < count else { break }
+            guard candidate.id != word.id, !candidate.isArchived, candidate.status != .suspended,
+                  accepts(candidate), !Self.cuesAreEquivalent(currentCue, cue(candidate)) else { continue }
+            let text = response(candidate).trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !text.isEmpty, seen.insert(text.normalizedOption).inserted else { continue }
+            choices.append(AnswerOption(text: text, definition: candidate.localizedDefinition(for: language), isCorrect: false))
+        }
+        return choices.shuffled()
+    }
+
+    /// A choice whose cue is identical to the current cue cannot safely be scored as wrong.
+    public static func cuesAreEquivalent(_ lhs: String, _ rhs: String) -> Bool {
+        func normalize(_ value: String) -> String {
+            value.precomposedStringWithCompatibilityMapping
+                .split(whereSeparator: { $0.isWhitespace })
+                .joined(separator: " ")
+                .lowercased()
+        }
+        return normalize(lhs) == normalize(rhs)
+    }
+
     public static func studyTranslation(from text: String) -> String {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let withoutBullet = trimmed.hasPrefix("・")

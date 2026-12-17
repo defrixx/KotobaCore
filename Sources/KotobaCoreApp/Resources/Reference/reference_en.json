@@ -1,5 +1,5 @@
 {
-  "version": "2026.11-openjlpt-reference-0d1d341",
+  "version": "2026.11-openjlpt-reference-0d1d341+en-review-20261217",
   "categories": [
     {
       "id": "words",
@@ -101,7 +101,7 @@
             ],
             [
               "道を教えていただけますか",
-              "could you tell me the way?",
+              "could you tell me how to get there?",
               "asking for directions"
             ],
             [
@@ -147,7 +147,7 @@
             [
               "いちいち",
               "ichiichi",
-              "one by one; every single time"
+              "one at a time; every single time (often expressing annoyance)"
             ],
             [
               "いやいや",
@@ -187,7 +187,7 @@
             [
               "ずるずる",
               "zuruzuru",
-              "dragging; dragging on"
+              "dragging something; dragging on without resolution"
             ],
             [
               "ぜんぜん",
@@ -252,7 +252,7 @@
             [
               "はきはき",
               "hakihaki",
-              "clearly and distinctly"
+              "clearly and briskly (of speech)"
             ],
             [
               "ぴかぴか",
@@ -272,7 +272,7 @@
             [
               "ぶつぶつ",
               "butsubutsu",
-              "muttering complaints"
+              "muttering or grumbling under one's breath"
             ],
             [
               "ぶらぶら",
